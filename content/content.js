@@ -130,6 +130,18 @@ window.SITE = {
           "v": false,
           "w": 1080,
           "h": 1080
+        },
+        {
+          "u": "images/uploads/mx84vre2-home.pdf",
+          "v": false,
+          "p": true,
+          "n": "Home"
+        },
+        {
+          "u": "images/uploads/mx84vytz-about.pdf",
+          "v": false,
+          "p": true,
+          "n": "About"
         }
       ],
       "cv": {
@@ -414,6 +426,54 @@ window.SITE = {
           "h": 1350
         }
       ]
+    },
+    {
+      "id": "branding-metaalwerken-bartels",
+      "t": "Metaalwerken Bartels",
+      "n": "Branding Metaalwerken Bartels",
+      "c": "Branding, Graphic Design",
+      "y": "2026",
+      "r": "Branding, Graphic Design",
+      "d": "Small branding voor metaalwerken bartels",
+      "k": "t3",
+      "m": [
+        {
+          "u": "images/uploads/mx84xccx-brand-proposal-metaalwerken-bartels.pdf",
+          "v": false,
+          "p": true,
+          "n": "Brand Proposal - Metaalwerken Bartels"
+        },
+        {
+          "u": "images/uploads/mx84xkq5-billboard-metaalwerkenbartels.png",
+          "v": false,
+          "w": 2000,
+          "h": 1333
+        },
+        {
+          "u": "images/uploads/mx84xlyy-logosign-metaalwerken.png",
+          "v": false,
+          "w": 2000,
+          "h": 1316
+        },
+        {
+          "u": "images/uploads/mx84xnf5-metaalwerkenbartels-mok.png",
+          "v": false,
+          "w": 2000,
+          "h": 1333
+        },
+        {
+          "u": "images/uploads/mx84xofr-penbartels.png",
+          "v": false,
+          "w": 2000,
+          "h": 1333
+        }
+      ],
+      "cv": {
+        "u": "images/uploads/mx84zeeb-bartels-cover.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     }
   ],
   "site": {
