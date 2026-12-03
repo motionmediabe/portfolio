@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Beheer | Rune Suys</title>
+<style>
+@font-face{font-family:"Grift";font-weight:400;src:url(../assets/fonts/Grift-400.woff) format("woff")}
+@font-face{font-family:"Grift";font-weight:500;src:url(../assets/fonts/Grift-500.woff) format("woff")}
+@font-face{font-family:"Grift";font-weight:300;src:url(../assets/fonts/Grift-300.woff) format("woff")}
+:root{--paper:#0A0A0A;--card:#151515;--ink:#EDEBE6;--mute:#A9A9A5;--line:#2a2a2a;--plum:#FF5A00;--ok:#2F6B3F;--bad:#9B2C2C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Grift",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+.bar{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.95);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px clamp(16px,4vw,48px)}
+.bar b{font-weight:500;font-size:18px;margin-right:auto}
+.msg{font-size:15px;color:var(--mute);min-height:1.4em}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+button,.lnk{font:inherit;font-size:16px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.lnk:hover{background:var(--ink);color:var(--paper)}
+button.pri{background:var(--plum);border-color:var(--plum);color:#0A0A0A}button.pri:hover{background:#EDEBE6;border-color:#EDEBE6}
+button:disabled{opacity:.45;cursor:not-allowed}button:disabled:hover{background:transparent;color:var(--ink)}button.pri:disabled:hover{background:var(--plum);color:#0A0A0A}
+button.sm{min-height:36px;padding:0 14px;font-size:14px}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:28px clamp(16px,4vw,48px) 96px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.panel{display:grid;gap:20px}
+label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+label>small,.hint{font-size:14px;color:var(--mute)}
+input,textarea,select{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+h2{font-weight:500;font-size:20px;margin-top:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.item>summary{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;list-style:none;min-height:56px}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary span{flex:1;font-weight:500}
+.item .inner{display:grid;gap:18px;padding:6px 16px 18px;border-top:1px solid var(--line)}
+.thumbs{display:flex;flex-wrap:wrap;gap:12px}
+.th{width:140px;display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.th .pv{aspect-ratio:4/3;background:#222;border-radius:6px;overflow:hidden}
+.th img,.th video{width:100%;height:100%;object-fit:cover}
+.th div.r{display:flex;gap:4px;flex-wrap:wrap}
+.login{max-width:520px;margin:8vh auto;padding:0 20px;display:grid;gap:18px}
+.login h1{font-weight:300;font-size:36px;letter-spacing:-.02em}
+.login ol{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <h1>Beheer</h1>
+  <p>Hier beheer je je site: alle teksten, de foto's, de services en je projecten. Alles wordt rechtstreeks opgeslagen in je GitHub-repository en daarna automatisch op je site gezet.</p>
+  <label>Repository (gebruikersnaam/naam)<input id="repo" placeholder="runesuys/portfolio" autocomplete="off"></label>
+  <label>Branch<input id="branch" value="main" autocomplete="off"></label>
+  <label>Toegangstoken van GitHub<input id="token" type="password" autocomplete="off" placeholder="github_pat_…"><small>Wordt alleen in deze browser bewaard.</small></label>
+  <div><button class="pri" id="go" type="button">Verbinden</button></div>
+  <p class="msg" id="lmsg" role="status" aria-live="polite"></p>
+  <details><summary>Hoe maak ik zo'n token?</summary>
+    <ol>
+      <li>Ga in GitHub naar Settings, Developer settings, Personal access tokens, Fine-grained tokens.</li>
+      <li>Kies "Generate new token" en geef hem een naam, bijvoorbeeld "Portfolio beheer".</li>
+      <li>Bij "Repository access" kies je "Only select repositories" en selecteer je enkel deze site.</li>
+      <li>Bij "Permissions", Repository permissions, zet je "Contents" op "Read and write".</li>
+      <li>Maak het token aan, kopieer het en plak het hierboven.</li>
+    </ol>
+  </details>
+</div>
+
+<div id="app" class="hidden">
+  <div class="bar">
+    <b>Beheer</b>
+    <span class="msg" id="msg" role="status" aria-live="polite"></span>
+    <a class="lnk" href="../" target="_blank" rel="noopener">Bekijk site</a>
+    <button id="out" type="button">Uitloggen</button>
+    <button class="pri" id="pub" type="button" disabled>Publiceren</button>
+  </div>
+  <main>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="panel" id="ed"></div>
+  </main>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var E=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var KEY='rs-cms',cfg={},data=null,pending={},dirty=false,tab='projects',open={};
+
+/* ---------- velden per tabblad ---------- */
+var TONES=[['t1','Gloed rechtsonder'],['t2','Gloed linksboven'],['t3','Donkergrijs'],['t4','Omlijnd']];
+var ACC='Zet een woord tussen sterretjes voor de oranje accentkleur, bijvoorbeeld: Laten we iets *maken*.';
+var SCHEMA=[
+ {id:'projects',label:'Projecten',fields:[
+  {k:'projects',t:'list',l:'Projecten',noun:'project',title:'n',swap:'Zonder naam',
+   make:function(){return{id:'nieuw-'+Date.now().toString(36),t:'Nieuw project',n:'Nieuw project',c:'',y:String(new Date().getFullYear()),r:'',d:'',k:'t1',m:[]}},
+   fields:[
+    {k:'t',l:'Titel op de tegel (zonder beeld)'},
+    {k:'n',l:'Naam onder de tegel'},
+    {k:'c',l:'Categorie'},
+    {k:'y',l:'Jaar'},
+    {k:'r',l:'Rol of diensten'},
+    {k:'d',l:'Omschrijving',t:'area',h:'Wat wilde de klant uitdrukken en hoe heb je dat vertaald?'},
+    {k:'k',l:'Stijl zonder beeld',t:'select',opts:TONES},
+    {k:'m',l:'Beelden en video (het eerste is de cover)',t:'media'}]}]},
+ {id:'home',label:'Home',fields:[
+  {t:'head',l:'Hoofdfoto en naam'},
+  {k:'site.hero.image',l:'Hoofdfoto',t:'image',ratio:[1160,1449],h:'Staand (4:5) werkt het best, met je gezicht in het bovenste deel. Andere formaten worden automatisch bijgesneden.'},
+  {k:'site.hero.label',l:'Klein label boven de naam'},
+  {k:'site.hero.first',l:'Voornaam (groot)'},
+  {k:'site.hero.last',l:'Achternaam (groot)'},
+  {k:'site.hero.intro',l:'Intro onder de naam',t:'area',h:ACC},
+  {k:'site.hero.scroll',l:'Tekst van de scroll-link'},
+  {t:'head',l:'Visie'},
+  {k:'site.vision.label',l:'Label'},
+  {k:'site.vision.text',l:'Tekst',t:'area',h:ACC},
+  {t:'head',l:'Werk-sectie'},
+  {k:'site.work.title',l:'Titel'},
+  {k:'site.work.linkText',l:'Tekst van de link'},
+  {k:'site.work.linkUrl',l:'Adres van de link',h:'Laat leeg om de link te verbergen.'},
+  {t:'head',l:'Bewegende woordenband'},
+  {k:'site.marquee.a',l:'Eerste rij',h:'Woorden gescheiden door een komma.'},
+  {k:'site.marquee.b',l:'Tweede rij',h:'Woorden gescheiden door een komma.'},
+  {t:'head',l:'Slogan (drie regels)'},
+  {k:'site.slogan.a',l:'Regel 1',h:ACC},
+  {k:'site.slogan.b',l:'Regel 2'},
+  {k:'site.slogan.c',l:'Regel 3'}]},
+ {id:'services',label:'Services',fields:[
+  {k:'site.services.label',l:'Klein label'},
+  {k:'site.services.title',l:'Titel'},
+  {k:'site.services.items',t:'list',l:'Services',noun:'service',title:'n',swap:'Zonder naam',
+   make:function(){return{n:'Nieuwe service',d:'',x:''}},
+   fields:[
+    {k:'n',l:'Naam'},
+    {k:'d',l:'Korte omschrijving (altijd zichtbaar)'},
+    {k:'x',l:'Uitleg (verschijnt als je erop klikt)',t:'area'}]}]},
+ {id:'about',label:'About',fields:[
+  {k:'site.about.title',l:'Titel'},
+  {k:'site.about.sub',l:'Ondertitel'},
+  {k:'site.about.image',l:'Portretfoto',t:'image',ratio:[4,5],h:'Wordt automatisch bijgesneden naar 4:5.'},
+  {k:'site.about.alt',l:'Beschrijving van de foto',h:'Voor schermlezers en Google.'},
+  {k:'site.about.lead',l:'Opvallende openingszin',t:'area'},
+  {k:'site.about.text',l:'Tekst',t:'area',h:'Laat een lege regel tussen twee alinea’s om een nieuwe alinea te beginnen.'},
+  {k:'site.about.skills',t:'list',l:'Drie korte blokjes',noun:'blokje',title:'n',swap:'Zonder naam',
+   make:function(){return{n:'Nieuw',d:''}},
+   fields:[{k:'n',l:'Titel'},{k:'d',l:'Tekst',t:'area'}]}]},
+ {id:'contact',label:'Contact',fields:[
+  {t:'head',l:'Contactgegevens'},
+  {k:'site.contact.email',l:'E-mailadres',h:'Hierheen gaan de berichten als het formulier nog niet gekoppeld is.'},
+  {k:'formAction',l:'Formulieradres (Formspree)',h:'Optioneel. Zie de handleiding in README.md. Leeg = het formulier opent het mailprogramma van de bezoeker.'},
+  {t:'head',l:'Blok onderaan de pagina'},
+  {k:'site.cta.label',l:'Klein label'},
+  {k:'site.cta.title',l:'Titel',h:ACC},
+  {k:'site.cta.text',l:'Tekst',t:'area'},
+  {k:'site.cta.button',l:'Tekst op de knop'},
+  {t:'head',l:'Contactpagina en formulier'},
+  {k:'site.contact.text',l:'Tekst boven het formulier',t:'area',h:'Typ {email} op de plaats waar je e-mailadres als link moet verschijnen.'},
+  {k:'site.contact.name',l:'Label: naam'},
+  {k:'site.contact.mail',l:'Label: e-mail'},
+  {k:'site.contact.subject',l:'Label: onderwerp'},
+  {k:'site.contact.subjects',l:'Keuzes bij onderwerp',t:'area',h:'Eén keuze per regel.'},
+  {k:'site.contact.message',l:'Label: bericht'},
+  {k:'site.contact.send',l:'Tekst op de verstuurknop'},
+  {k:'site.contact.thanks',l:'Bedankt-bericht na verzenden',t:'area',h:'Enkel zichtbaar als het formulier gekoppeld is aan Formspree.'},
+  {t:'head',l:'Voettekst'},
+  {k:'site.footer.copy',l:'Copyright-regel'},
+  {k:'site.footer.top',l:'Tekst van de link naar boven'},
+  {k:'site.footer.links',t:'list',l:'Sociale links',noun:'link',title:'l',swap:'Zonder naam',
+   make:function(){return{l:'Instagram',u:''}},
+   fields:[{k:'l',l:'Tekst (bv. IG)'},{k:'u',l:'Adres (https://…)',h:'Laat leeg om deze link te verbergen.'}]}]},
+ {id:'general',label:'Menu en Google',fields:[
+  {t:'head',l:'Menu bovenaan'},
+  {k:'site.menu.werk',l:'Menu: eerste item'},
+  {k:'site.menu.services',l:'Menu: tweede item'},
+  {k:'site.menu.about',l:'Menu: derde item'},
+  {k:'site.menu.contact',l:'Menu: vierde item'},
+  {t:'head',l:'Zoekresultaten en delen'},
+  {k:'site.meta.title',l:'Titel in Google en in het browsertabblad'},
+  {k:'site.meta.description',l:'Beschrijving in Google en bij het delen',t:'area',h:'Hou het onder de 160 tekens.'}]}
+];
+
+/* ---------- helpers ---------- */
+function get(o,p){return p.split('.').reduce(function(a,k){return a==null?a:a[k]},o)}
+function set(o,p,v){var a=p.split('.'),l=a.pop(),t=a.reduce(function(x,k){if(x[k]==null)x[k]={};return x[k]},o);t[l]=v}
+function say(t,c){var m=$('#msg');m.textContent=t||'';m.className='msg '+(c||'')}
+function mark(v){dirty=v;$('#pub').disabled=!v}
+function slug(t){return(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project'}
+function pv(src){return pending[src]?pending[src].url:'../'+src}
+function id(p){return 'f-'+p.replace(/\W/g,'-')}
+
+/* ---------- GitHub ---------- */
+async function gh(path,o){
+  o=o||{};
+  var r=await fetch('https://api.github.com/repos/'+cfg.repo+path,{method:o.method||'GET',cache:'no-store',
+    headers:Object.assign({Authorization:'Bearer '+cfg.token,Accept:o.accept||'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},o.body?{'Content-Type':'application/json'}:{}),
+    body:o.body?JSON.stringify(o.body):undefined});
+  if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;throw e}
+  return o.accept?r.text():r.json();
+}
+async function load(){
+  var t=await gh('/contents/content/content.js?ref='+encodeURIComponent(cfg.branch),{accept:'application/vnd.github.raw+json'});
+  data=JSON.parse(t.replace(/^[^{]*/,'').replace(/;\s*$/,''));
+}
+function loginErr(e){
+  if(e.status===401)return 'Het token klopt niet of is verlopen.';
+  if(e.status===403)return 'Geen toegang. Controleer of het token "Contents: Read and write" heeft.';
+  if(e.status===404)return 'Repository, branch of content/content.js niet gevonden, of het token heeft geen toegang tot deze repository.';
+  return 'Verbinden mislukt. Controleer je internetverbinding.';
+}
+
+/* ---------- afbeeldingen ---------- */
+async function prep(file,ratio){
+  var t=file.type;
+  if(/^video\//.test(t)){if(file.size>25*1024*1024)throw new Error('Deze video is groter dan 25 MB. Comprimeer hem eerst.');return{blob:file,ext:(file.name.split('.').pop()||'mp4').toLowerCase(),kind:'video'}}
+  if(!ratio&&t==='image/svg+xml')return{blob:file,ext:'svg',kind:'image'};
+  if(!ratio&&t==='image/gif')return{blob:file,ext:'gif',kind:'image'};
+  var bmp=await createImageBitmap(file),c=document.createElement('canvas'),png=t==='image/png'&&!ratio,x=c.getContext('2d');
+  if(ratio){
+    var R=ratio[0]/ratio[1],cw=bmp.width,ch=bmp.height;
+    if(cw/ch>R)cw=Math.round(ch*R);else ch=Math.round(cw/R);
+    var s2=Math.min(1,1600/cw);c.width=Math.round(cw*s2);c.height=Math.round(ch*s2);
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    x.drawImage(bmp,Math.round((bmp.width-cw)/2),0,cw,ch,0,0,c.width,c.height);
+  }else{
+    var sc=Math.min(1,2000/Math.max(bmp.width,bmp.height));
+    c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+    if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+    x.drawImage(bmp,0,0,c.width,c.height);
+  }
+  var b=await new Promise(function(r){c.toBlob(r,png?'image/png':'image/jpeg',.88)});
+  return{blob:b,ext:png?'png':'jpg',kind:'image'};
+}
+function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(blob)})}
+async function stage(file,ratio){
+  var p=await prep(file,ratio),name=slug(file.name.replace(/\.[^.]+$/,'')),path='images/uploads/'+Date.now().toString(36)+'-'+name+'.'+p.ext;
+  pending[path]={b64:await b64(p.blob),url:URL.createObjectURL(p.blob)};
+  return{u:path,v:p.kind==='video'};
+}
+
+/* ---------- formulier ---------- */
+function fld(f,base){
+  var p=base+f.k,v=get(data,p),h=f.h?'<small>'+E(f.h)+'</small>':'';
+  if(f.t==='head')return '<h2>'+E(f.l)+'</h2>';
+  if(f.t==='list')return list(f,p);
+  if(f.t==='media')return media(f,p,v||[]);
+  if(f.t==='image')return image(f,p,v);
+  if(f.t==='select')return '<label>'+E(f.l)+'<select data-p="'+E(p)+'">'+f.opts.map(function(o){return'<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+h+'</label>';
+  if(f.t==='area')return '<label>'+E(f.l)+'<textarea data-p="'+E(p)+'">'+E(v)+'</textarea>'+h+'</label>';
+  return '<label>'+E(f.l)+'<input data-p="'+E(p)+'" value="'+E(v)+'">'+h+'</label>';
+}
+function image(f,p,v){
+  return '<div><label>'+E(f.l)+'</label>'+(f.h?'<small class="hint">'+E(f.h)+'</small>':'')+(v?'<div class="thumbs" style="margin-top:8px"><div class="th"><div class="pv"><img src="'+E(pv(v))+'" alt=""></div></div></div>':'<p class="hint">Nog geen foto.</p>')
+   +'<div class="thumbs" style="margin-top:10px"><label class="sm" style="display:inline-block"><input type="file" accept="'+(f.ratio?'image/jpeg,image/png,image/webp':'image/*')+'" data-a="img" data-p="'+E(p)+'"'+(f.ratio?' data-r="'+f.ratio.join('x')+'"':'')+'></label>'+(v?'<button class="sm" type="button" data-a="clear" data-p="'+E(p)+'">Foto verwijderen</button>':'')+'</div></div>';
+}
+function media(f,p,v){
+  return '<div><label>'+E(f.l)+'</label><div class="thumbs" style="margin-top:8px">'+(v.length?v.map(function(m,i){
+    return '<div class="th"><div class="pv">'+(m.v?'<video src="'+E(pv(m.u))+'" muted></video>':'<img src="'+E(pv(m.u))+'" alt="">')+'</div>'
+     +'<div class="r">'+(i>0?'<button class="sm" type="button" data-a="mleft" data-p="'+E(p)+'" data-i="'+i+'">'+(i===1?'Maak cover':'Naar voor')+'</button>':'<span>Cover</span>')+'<button class="sm" type="button" data-a="mdel" data-p="'+E(p)+'" data-i="'+i+'">Weg</button></div></div>'}).join(''):'<p class="hint">Nog geen beelden. De tegel toont dan de titel op een kleur.</p>')
+   +'</div><div style="margin-top:10px"><input type="file" accept="image/*,video/mp4,video/webm" multiple data-a="media" data-p="'+E(p)+'"></div></div>';
+}
+function list(f,p){
+  var a=get(data,p)||[];
+  return '<div class="panel"><h2>'+E(f.l)+'</h2>'+a.map(function(it,i){
+    var key=p+'.'+i,t=(f.title&&it[f.title])||(f.swap||('Nieuwe '+f.noun));
+    return '<details class="item" data-key="'+E(key)+'"'+(open[key]?' open':'')+'><summary><span>'+E(t)+'</span>'
+     +'<button class="sm" type="button" data-a="up" data-p="'+E(p)+'" data-i="'+i+'" aria-label="Omhoog"'+(i?'':' disabled')+'>↑</button>'
+     +'<button class="sm" type="button" data-a="dn" data-p="'+E(p)+'" data-i="'+i+'" aria-label="Omlaag"'+(i<a.length-1?'':' disabled')+'>↓</button>'
+     +'<button class="sm" type="button" data-a="del" data-p="'+E(p)+'" data-i="'+i+'">Verwijder</button></summary>'
+     +'<div class="inner">'+f.fields.map(function(x){return fld(x,key+'.')}).join('')+'</div></details>'}).join('')
+   +'<div><button type="button" data-a="add" data-p="'+E(p)+'">Nieuw '+E(f.noun)+'</button></div></div>';
+}
+function render(){
+  $('#tabs').innerHTML=SCHEMA.map(function(t){return'<button type="button" role="tab" data-tab="'+t.id+'" aria-selected="'+(t.id===tab)+'">'+t.label+'</button>'}).join('');
+  var t=SCHEMA.filter(function(x){return x.id===tab})[0];
+  $('#ed').innerHTML=t.fields.map(function(f){return fld(f,'')}).join('');
+}
+function fieldOf(p){var out=null;SCHEMA.forEach(function(t){t.fields.forEach(function(f){if(f.t==='list'&&f.k===p)out=f})});return out}
+
+/* ---------- events ---------- */
+$('#ed').addEventListener('input',function(e){var p=e.target.dataset&&e.target.dataset.p;if(!p||e.target.type==='file')return;set(data,p,e.target.value);mark(true);
+  if(/\.[nl]$/.test(p)){var s=e.target.closest('details');if(s)s.querySelector('summary span').textContent=e.target.value||'Zonder naam'}});
+$('#ed').addEventListener('toggle',function(e){var d=e.target;if(d.dataset&&d.dataset.key)open[d.dataset.key]=d.open},true);
+$('#ed').addEventListener('change',async function(e){
+  var el=e.target,a=el.dataset.a;if(!a||el.type!=='file'||!el.files.length)return;
+  say('Bezig met verwerken…');
+  try{
+    if(a==='img'){var rt=el.dataset.r?el.dataset.r.split('x').map(Number):null,r=await stage(el.files[0],rt);set(data,el.dataset.p,r.u)}
+    else{var arr=get(data,el.dataset.p)||[];for(var i=0;i<el.files.length;i++){var m=await stage(el.files[i]);arr.push({u:m.u,v:m.v})}set(data,el.dataset.p,arr)}
+    mark(true);say('Klaar. Vergeet niet te publiceren.','ok');
+  }catch(x){say(x.message||'Dit bestand kon niet verwerkt worden.','bad')}
+  render();
+});
+$('#ed').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;e.preventDefault();
+  var a=b.dataset.a,p=b.dataset.p,i=+b.dataset.i,arr;
+  if(a==='clear'){set(data,p,'')}
+  else if(a==='mdel'){get(data,p).splice(i,1)}
+  else if(a==='mleft'){arr=get(data,p);arr.splice(i-1,0,arr.splice(i,1)[0])}
+  else if(a==='add'){var f=fieldOf(p);arr=get(data,p);arr.push(f.make());open[p+'.'+(arr.length-1)]=true}
+  else if(a==='del'){if(!confirm('Dit onderdeel verwijderen?'))return;get(data,p).splice(i,1);open={}}
+  else if(a==='up'||a==='dn'){arr=get(data,p);var j=a==='up'?i-1:i+1;if(j<0||j>=arr.length)return;arr.splice(j,0,arr.splice(i,1)[0]);open={}}
+  else return;
+  mark(true);render();
+});
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render()}});
+
+/* titel en beschrijving staan ook in index.html zelf, zodat Google en WhatsApp ze zonder JavaScript zien */
+async function headPatch(){
+  var m=data.site&&data.site.meta;if(!m)return null;
+  try{
+    var html=await gh('/contents/index.html?ref='+encodeURIComponent(cfg.branch),{accept:'application/vnd.github.raw+json'});
+    var out=html.replace(/<title>[\s\S]*?<\/title>/,function(){return'<title>'+E(m.title)+'</title>'})
+      .replace(/(<meta name="description" content=")[^"]*(")/,function(_,x,y){return x+E(m.description)+y})
+      .replace(/(<meta property="og:title" content=")[^"]*(")/,function(_,x,y){return x+E(m.title)+y})
+      .replace(/(<meta property="og:description" content=")[^"]*(")/,function(_,x,y){return x+E(m.description)+y});
+    return out===html?null:out;
+  }catch(e){return null}
+}
+
+/* ---------- publiceren: alles in één commit ---------- */
+$('#pub').onclick=async function(){
+  var btn=this;btn.disabled=true;say('Bezig met publiceren…');
+  try{
+    (data.projects||[]).forEach(function(p){if(!p.id||/^nieuw-/.test(p.id)){var s=slug(p.n||p.t),n=2,o=s;while((data.projects||[]).some(function(q){return q!==p&&q.id===s}))s=o+'-'+n++;p.id=s}});
+    var text='window.SITE = '+JSON.stringify(data,null,2)+';\n';
+    var ref=await gh('/git/ref/heads/'+encodeURIComponent(cfg.branch)),base=ref.object.sha,c=await gh('/git/commits/'+base),tree=[];
+    for(var path in pending){if(text.indexOf(path)<0)continue;var bl=await gh('/git/blobs',{method:'POST',body:{content:pending[path].b64,encoding:'base64'}});tree.push({path:path,mode:'100644',type:'blob',sha:bl.sha})}
+    var tb=await gh('/git/blobs',{method:'POST',body:{content:text,encoding:'utf-8'}});tree.push({path:'content/content.js',mode:'100644',type:'blob',sha:tb.sha});
+    var hp=await headPatch();if(hp){var hb=await gh('/git/blobs',{method:'POST',body:{content:hp,encoding:'utf-8'}});tree.push({path:'index.html',mode:'100644',type:'blob',sha:hb.sha})}
+    var nt=await gh('/git/trees',{method:'POST',body:{base_tree:c.tree.sha,tree:tree}});
+    var nc=await gh('/git/commits',{method:'POST',body:{message:'Site bijgewerkt via beheer',tree:nt.sha,parents:[base]}});
+    await gh('/git/refs/heads/'+encodeURIComponent(cfg.branch),{method:'PATCH',body:{sha:nc.sha}});
+    pending={};mark(false);render();say('Gepubliceerd. Het duurt meestal 1 à 2 minuten voor het op de site staat.','ok');
+  }catch(x){btn.disabled=false;say(x.status===422||x.status===409?'Er is intussen iets anders gewijzigd. Laad de pagina opnieuw en probeer het nog eens.':'Publiceren mislukt ('+(x.status||'netwerk')+'). Controleer je token en verbinding.','bad')}
+};
+
+/* ---------- inloggen ---------- */
+function start(){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');render()}
+async function connect(){
+  var m=$('#lmsg');cfg={repo:$('#repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),branch:$('#branch').value.trim()||'main',token:$('#token').value.trim()};
+  if(!/^[^/\s]+\/[^/\s]+$/.test(cfg.repo)||!cfg.token){m.className='msg bad';m.textContent='Vul de repository (gebruikersnaam/naam) en je token in.';return}
+  m.className='msg';m.textContent='Verbinden…';
+  try{await load();localStorage.setItem(KEY,JSON.stringify(cfg));start()}catch(e){m.className='msg bad';m.textContent=e instanceof SyntaxError?'content/content.js kon niet gelezen worden.':loginErr(e)}
+}
+$('#go').onclick=connect;
+$('#token').addEventListener('keydown',function(e){if(e.key==='Enter')connect()});
+$('#out').onclick=function(){if(dirty&&!confirm('Er zijn niet-gepubliceerde wijzigingen. Toch uitloggen?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+(function init(){
+  var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(saved){$('#repo').value=saved.repo;$('#branch').value=saved.branch;$('#token').value=saved.token;connect();return}
+  var h=location.hostname,m=h.match(/^([^.]+)\.github\.io$/);
+  if(m){var part=location.pathname.split('/')[1];$('#repo').value=m[1]+'/'+((part&&part!=='admin')?part:h)}
+})();
+})();
+</script>
+</body>
+</html>
