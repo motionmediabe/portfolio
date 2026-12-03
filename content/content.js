@@ -141,16 +141,16 @@ window.SITE = {
       "text": "Mijn werk begint bij een gesprek, niet bij een logo. Ik wil weten wat je drijft en hoe mensen je mogen ervaren. Daarna pas ga ik schetsen. Ik begon in de sport, waar alles snel moet en toch klopt, maar ik werk net zo graag voor lokale zaken, creatieve initiatieven en merken die hun stem nog zoeken.",
       "skills": [
         {
-          "n": "Identiteit",
-          "d": "Logo’s, kleur, typografie en een systeem dat meegroeit."
+          "n": "01. Luisteren",
+          "d": "Geen standaard templates. Eerst begrijpen wie je bent en wat je drijft."
         },
         {
-          "n": "Motion",
-          "d": "Animaties voor scherm, LED en social."
+          "n": "02. Vormgeven",
+          "d": "Van eerste ruwe schets tot een visuele stijl die tot in de details klopt."
         },
         {
-          "n": "Campagne",
-          "d": "Concept en uitwerking, van poster tot feed."
+          "n": "03. Meegroeien",
+          "d": "Geen losse plaatjes, maar een sterke basis waar je jaren mee vooruit kunt."
         }
       ]
     },
