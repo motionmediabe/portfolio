@@ -235,16 +235,16 @@ function loginErr(e){
 }
 
 /* ---------- afbeeldingen ---------- */
-var MB=1024*1024;
+var MB=1024*1024,MAXMB=90;
 function vdim(file){return new Promise(function(res){var v=document.createElement('video'),u=URL.createObjectURL(file),done=function(x){URL.revokeObjectURL(u);res(x)};v.preload='metadata';v.muted=true;v.onloadedmetadata=function(){done({w:v.videoWidth,h:v.videoHeight})};v.onerror=function(){done({})};setTimeout(function(){done({})},8000);v.src=u})}
 async function idim(file){try{var b=await createImageBitmap(file);return{w:b.width,h:b.height}}catch(e){return{}}}
 async function prep(file,ratio){
   var t=file.type;
   if(t==='application/pdf'||/\.pdf$/i.test(file.name||'')){
     if(ratio)throw new Error('Hier kan enkel een foto.');
-    if(file.size>25*MB)throw new Error('Deze PDF is groter dan 25 MB. Comprimeer hem eerst.');
+    if(file.size>MAXMB*MB)throw new Error('Deze PDF is groter dan '+MAXMB+' MB. GitHub laat geen grotere bestanden toe, comprimeer hem eerst.');
     return{blob:file,ext:'pdf',kind:'pdf'}}
-  if(/^video\//.test(t)){if(file.size>25*MB)throw new Error('Deze video is groter dan 25 MB. Comprimeer hem eerst.');var d=await vdim(file);return{blob:file,ext:(file.name.split('.').pop()||'mp4').toLowerCase(),kind:'video',w:d.w,h:d.h}}
+  if(/^video\//.test(t)){if(file.size>MAXMB*MB)throw new Error('Deze video is groter dan '+MAXMB+' MB. GitHub laat geen grotere bestanden toe, comprimeer hem eerst.');var d=await vdim(file);return{blob:file,ext:(file.name.split('.').pop()||'mp4').toLowerCase(),kind:'video',w:d.w,h:d.h}}
   if(!ratio&&t==='image/svg+xml')return{blob:file,ext:'svg',kind:'image'};
   if(!ratio&&t==='image/gif'){var g=await idim(file);return{blob:file,ext:'gif',kind:'image',w:g.w,h:g.h}}
   var bmp=await createImageBitmap(file),c=document.createElement('canvas'),png=t==='image/png'&&!ratio,x=c.getContext('2d');
@@ -302,7 +302,7 @@ function cover(f,p,v){
 }
 function media(f,p,v){
   var cv=get(data,p.replace(/\.m$/,'.cv')),sep=!!(cv&&cv.u);
-  return '<div><label>'+E(f.l)+'</label><small class="hint">'+(sep?'De cover staat hierboven apart. Hieronder staat wat in het project zelf komt.':'Zonder aparte cover is het eerste beeld de cover op de homepage.')+' Foto, video (mp4 of webm, max. 25 MB) of PDF (max. 25 MB).</small><div class="thumbs" style="margin-top:8px">'+(v.length?v.map(function(m,i){
+  return '<div><label>'+E(f.l)+'</label><small class="hint">'+(sep?'De cover staat hierboven apart. Hieronder staat wat in het project zelf komt.':'Zonder aparte cover is het eerste beeld de cover op de homepage.')+' Foto, video (mp4 of webm) of PDF, elk tot 90 MB.</small><div class="thumbs" style="margin-top:8px">'+(v.length?v.map(function(m,i){
     var first=(i===0&&!sep);
     return '<div class="th">'+thumb(m)+fmt(m)
      +'<div class="r">'+(first?'<span>Cover</span>':(i>0?'<button class="sm" type="button" data-a="mleft" data-p="'+E(p)+'" data-i="'+i+'">'+(i===1&&!sep?'Maak cover':'Naar voor')+'</button>':''))+'<button class="sm" type="button" data-a="mdel" data-p="'+E(p)+'" data-i="'+i+'">Weg</button></div></div>'}).join(''):'<p class="hint">Nog geen beelden. De tegel toont dan de titel op een kleur.</p>')
@@ -382,7 +382,7 @@ $('#pub').onclick=async function(){
     var nc=await gh('/git/commits',{method:'POST',body:{message:'Site bijgewerkt via beheer',tree:nt.sha,parents:[base]}});
     await gh('/git/refs/heads/'+encodeURIComponent(cfg.branch),{method:'PATCH',body:{sha:nc.sha}});
     pending={};mark(false);render();say('Gepubliceerd. Het duurt meestal 1 à 2 minuten voor het op de site staat.','ok');
-  }catch(x){btn.disabled=false;say(x.status===422||x.status===409?'Er is intussen iets anders gewijzigd. Laad de pagina opnieuw en probeer het nog eens.':'Publiceren mislukt ('+(x.status||'netwerk')+'). Controleer je token en verbinding.','bad')}
+  }catch(x){btn.disabled=false;say(x.status===422||x.status===409?'Er is intussen iets anders gewijzigd. Laad de pagina opnieuw en probeer het nog eens.':x.status===413?'Publiceren mislukt: de bestanden zijn samen te groot voor één keer. Publiceer eerst met één groot bestand tegelijk.':'Publiceren mislukt ('+(x.status||'netwerk')+'). Controleer je token en verbinding.','bad')}
 };
 
 /* ---------- inloggen ---------- */

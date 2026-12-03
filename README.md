@@ -41,13 +41,13 @@ Eenmalig heb je een token nodig:
 4. Kies een vervaldatum (maximaal 1 jaar). Daarna maak je gewoon een nieuw token.
 5. Plak het token in de beheerpagina. Het blijft enkel in jouw browser bewaard.
 
-Foto's worden in de browser verkleind. Video's (mp4 of webm) en PDF's mogen maximaal 25 MB zijn.
+Foto's worden in de browser verkleind. Video's (mp4 of webm) en PDF's mogen tot 90 MB zijn. GitHub laat geen bestanden boven 100 MB toe. Heel zware video's comprimeer je best eerst, en upload bij veel grote bestanden er één of twee per keer voor je op Publiceren klikt.
 
 ## Projecten: cover, formaten en PDF
 
 - **Cover (apart)**: upload per project een foto of video die enkel als tegel op de homepage staat. Met het vinkje "Toon de cover ook bovenaan in het project zelf" bepaal je of ze ook in het project verschijnt. Zonder aparte cover blijft het eerste beeld de cover, zoals voorheen.
 - **Formaat**: elk vakje past zich aan het formaat van het beeld aan (4:5, 9:16, 16:9, 1:1, ...). Het formaat wordt bij het uploaden gemeten en bewaard. In het project staan liggende beelden breed, staande beelden per twee naast elkaar op gelijke hoogte.
-- **PDF**: upload een PDF bij de beelden van een project. Op computer is ze in het project te bladeren, op telefoon en tablet verschijnt een knop om ze te openen. Een PDF kan niet als cover dienen.
+- **PDF**: upload een PDF bij de beelden van een project. Ze wordt in het project getoond met pijltjes om van pagina te wisselen (ook met de pijltjestoetsen of door te vegen op telefoon), en met eronder een knop om ze apart te openen. Een PDF kan niet als cover dienen.
 
 ## Privacyverklaring
 
