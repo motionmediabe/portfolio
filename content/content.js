@@ -74,7 +74,20 @@ window.SITE = {
       "k": "t2",
       "d": "Een nieuwe visuele identiteit voor een club, van embleem tot kleurgebruik en typografie.",
       "r": "Social Media, Graphic Design, Branding, UX/UI Design, Motion Design, Video",
-      "m": []
+      "m": [
+        {
+          "u": "images/uploads/mx83139j-be-a-rebel-sitepost.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx831my2-gezin-9-16-fh.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx831nqj-zon-1-1-fh.png",
+          "v": false
+        }
+      ]
     },
     {
       "id": "sparkx",
