@@ -10,7 +10,16 @@ window.SITE = {
       "k": "t1",
       "d": "Animatie voor vier LED-borden langs het veld. STARTING wordt van buiten beeld naar binnen getrokken, daarna zoomt XI in beeld.",
       "r": "Social Media, Graphic Design, Motion Design, Photography, Video",
-      "m": []
+      "m": [
+        {
+          "u": "images/uploads/mx818581-behancepatro.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx817jgq-serpatmd.png",
+          "v": false
+        }
+      ]
     },
     {
       "id": "be-a-legend",
