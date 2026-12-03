@@ -300,6 +300,114 @@ window.SITE = {
         }
       ],
       "cv": ""
+    },
+    {
+      "id": "sport-design",
+      "t": "Sport Design",
+      "n": "Sport Design",
+      "c": "Graphic Design, Sport Design, Social Media",
+      "y": "2026",
+      "r": "Graphic Design, Sport Design, Social Media",
+      "d": "Algemene ontwerpen sport design.",
+      "k": "t1",
+      "m": [
+        {
+          "u": "images/uploads/mx84o6p3-artboard-1.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84on26-artboard-1.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84otqw-artboard-1.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84q6ro-staantmd5.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84q81a-stacer.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84q94k-staohlmd4.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84qa62-staraalmd3.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84qb8d-stawes.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84qhqw-staskb.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84qyd8-belgturki.png",
+          "v": false,
+          "w": 1600,
+          "h": 2000
+        },
+        {
+          "u": "images/uploads/mx84ryb3-wk2026-start-rodeduivels.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84sfsd-croabelgium.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84sukp-belgtune.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84t0co-belgiran.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84t5fj-belgiesenegal.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84u222-oranjemarokko.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        }
+      ]
     }
   ],
   "site": {
