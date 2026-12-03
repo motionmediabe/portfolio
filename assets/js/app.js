@@ -88,7 +88,7 @@ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 const ratio=m=>m&&m.w&&m.h?m.w/m.h:0,coverOf=p=>p.cv&&p.cv.u?p.cv:(p.m.find(x=>!x.p)||null);
 const med=(m,det,eager)=>m.v?`<video src="${E(m.u)}" muted autoplay loop playsinline${det?' controls controlslist="nodownload" preload="metadata"':''}></video>`:`<img src="${E(m.u)}" alt="" loading="${eager?'eager':'lazy'}" decoding="async">`;
 const tr=$('track'),hs=$('hs'),bar=$('hs-bar'),cnt=$('hs-n');let cards=[],tick=0;
-const card=(p,i)=>{const c=coverOf(p),r=ratio(c);return `<a class="pc"${r?` style="--r:${r.toFixed(4)}"`:''} href="#project-${E(p.id)}"><div class="tile ${E(p.k)}">${c?med(c,0,1):'<div class="t">'+E(p.t)+'</div>'}</div><div class="cap"><small>N° ${String(i+1).padStart(2,'0')}</small><b>${E(p.n)}</b><span>${E(p.c)} · ${E(p.y)}</span></div></a>`};
+const card=(p,i)=>{const c=coverOf(p);return `<a class="pc" href="#project-${E(p.id)}"><div class="tile ${E(p.k)}">${c?med(c,0,1):'<div class="t">'+E(p.t)+'</div>'}</div><div class="cap"><small>N° ${String(i+1).padStart(2,'0')}</small><b>${E(p.n)}</b><span>${E(p.c)} · ${E(p.y)}</span></div></a>`};
 function size(){if(!RM)hs.style.height=Math.max(innerHeight,tr.scrollWidth-innerWidth+innerHeight)+'px'}
 function upd(){tick=0;if(RM)return;const r=hs.getBoundingClientRect(),m=Math.max(1,hs.offsetHeight-innerHeight),p=Math.min(1,Math.max(0,-r.top/m)),n=P.length;
 tr.style.transform=`translateX(${-p*Math.max(0,tr.scrollWidth-innerWidth)}px)`;bar.style.transform=`scaleX(${p})`;
@@ -97,9 +97,6 @@ cards.forEach(c=>{const b=c.getBoundingClientRect();const q=Math.max(-1,Math.min
 function draw(){tr.innerHTML=P.map(card).join('');cards=[...tr.children];size();upd()}
 const req=()=>{if(!tick)tick=requestAnimationFrame(()=>{upd();fx()})};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{size();req()});addEventListener('load',()=>{size();upd();fx()});draw();
-/* ontbreekt het formaat van een cover in de gegevens, dan meten we het zodra het beeld geladen is */
-const fixR=e=>{const t=e.target,pc=t&&t.closest&&t.closest('.pc');if(!pc)return;if(!pc.style.getPropertyValue('--r')){const w=t.naturalWidth||t.videoWidth,h=t.naturalHeight||t.videoHeight;if(w&&h)pc.style.setProperty('--r',(w/h).toFixed(4))}size();upd()};
-tr.addEventListener('load',fixR,true);tr.addEventListener('loadedmetadata',fixR,true);
 /* detailpagina via #project-naam */
 const det=$('detail');
 let curKey='home',busy=false,again=false;
