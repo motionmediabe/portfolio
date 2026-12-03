@@ -83,13 +83,13 @@ window.SITE = {
       "label": "Portfolio · 2026",
       "first": "Rune",
       "last": "Suys",
-      "intro": "Ik vertaal het verhaal en de emotie achter jouw merk naar graphics, branding en *beweging*. Altijd in gesprek, nooit van op afstand.",
+      "intro": "Ik vertaal de emotie en het verhaal achter jouw merk naar visuele beelden die mensen raken en een eigen, herkenbare uitstraling geven. Samen en met oprechte aandacht, zodat elk detail klopt en écht blijft hangen.",
       "scroll": "Scroll ↓",
       "image": "images/rune-hero.jpg"
     },
     "vision": {
       "label": "Visie",
-      "text": "Achter elk merk zit een verhaal en een *gevoel*. Ik zoek de vorm waarin mensen dat meteen herkennen."
+      "text": "Ik maak ontwerpen die mensen raken, verhalen vertellen en merken een eigen, herkenbare uitstraling geven."
     },
     "work": {
       "title": "Werk",
@@ -101,29 +101,29 @@ window.SITE = {
       "title": "Services",
       "items": [
         {
-          "n": "Grafisch Ontwerp",
-          "d": "Logo, kleur, typografie en print die vertellen wie je bent.",
-          "x": "Identiteit, logo’s, typografie, posters en print. Eén visuele taal die overal klopt."
+          "n": "Graphic Design",
+          "d": "Sterke visuele ontwerpen die jouw merkverhaal vertellen en direct blijven hangen.",
+          "x": "Van de eerste schets tot het eindresultaat: ik vertaal jouw visie en emotie naar doordachte vormgeving voor zowel print als digitaal. Zo krijgt jouw merk een eigen, herkenbare uitstraling die overal klopt."
         },
         {
           "n": "Sport Design",
-          "d": "Matchday, kits en campagnes voor clubs en atleten.",
-          "x": "Kits, matchday-pakketten en campagnes voor clubs, bonden en atleten."
+          "d": "Dynamische sportdesigns vol energie die sporters, clubs en fans direct in beweging brengen.",
+          "x": "Van matchday graphics en social media visuals tot tenues en clubbranding: ik vang de snelheid, passie en beleving van de sport in krachtige ontwerpen die opvallen op en naast het veld."
         },
         {
           "n": "UX/UI Design",
-          "d": "Websites en apps die helder werken en als jij aanvoelen.",
-          "x": "Websites en apps die helder werken: structuur, wireframes en een interface met karakter."
+          "d": "Digitale ervaringen die intuïtief aanvoelen, er sterk uitzien en bezoekers moeiteloos meenemen.",
+          "x": "Van de eerste wireframe tot een doordacht interfaceontwerp: ik combineer gebruiksvriendelijkheid met een sterke visuele stijl. Zo ontstaat een website of app die niet alleen mooi oogt, maar ook logisch werkt voor je gebruiker."
         },
         {
           "n": "Social Media",
-          "d": "Content en templates waarmee je feed meteen herkenbaar is.",
-          "x": "Templates, campagnes en content die op elke feed herkenbaar zijn, van matchday tot lancering."
+          "d": "Opvallende social visuals die de aandacht grijpen, je verhaal vertellen en blijven hangen in de feed.",
+          "x": "Van consistente contentreeksen en templates tot pakkende campagnebeelden: ik zorg dat jouw merk herkenbaar, professioneel en met het juiste gevoel zichtbaar is op elk kanaal."
         },
         {
-          "n": "Photography",
-          "d": "Beeld dat past bij de rest van het ontwerp.",
-          "x": "Beeld dat bij het ontwerp past: portret, product en actie."
+          "n": "Fotografie",
+          "d": "Echte momenten en sprekende beelden die sfeer vastleggen, emotie oproepen en jouw verhaal vertellen.",
+          "x": "Van krachtige sportactie en authentieke portretten tot sfeervolle brandfotografie: ik vang het juiste moment met oog voor licht, detail en gevoel, zodat elk beeld jouw merk versterkt."
         },
         {
           "n": "Motion Design",
@@ -134,7 +134,7 @@ window.SITE = {
     },
     "about": {
       "title": "About",
-      "sub": "Gebaseerd in Vlaanderen",
+      "sub": "Gebaseerd in Limburg",
       "image": "images/portret.jpg",
       "alt": "Portret van Rune Suys",
       "lead": "Ik ben Rune. Ik vertaal wie jij bent naar iets wat mensen kunnen zien en voelen.",
@@ -156,7 +156,7 @@ window.SITE = {
     },
     "marquee": {
       "a": "Adobe Photoshop, Adobe Illustrator, Adobe After Effects",
-      "b": "Adobe Premiere Pro, Adobe Lightroom, Figma, Wordpress"
+      "b": "Adobe Premiere Pro, Adobe Lightroom, Figma"
     },
     "slogan": {
       "a": "Jouw *passie*",
