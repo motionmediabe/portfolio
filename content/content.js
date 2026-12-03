@@ -127,8 +127,8 @@ window.SITE = {
         },
         {
           "n": "Motion Design",
-          "d": "Animatie voor scherm, LED en social.",
-          "x": "Animatie voor scherm, LED en social, van korte loops tot een volledig matchday-pakket."
+          "d": "Vloeiende animaties die jouw verhaal tot leven brengen, energie geven en direct de aandacht vasthouden",
+          "x": "Van geanimeerde logo's en social video's tot strakke titels en visuele effecten: met beweging en ritme geef ik jouw merk extra dynamiek en een gevoel dat stilstaand beeld niet kan overbrengen."
         }
       ]
     },
