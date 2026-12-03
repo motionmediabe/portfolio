@@ -12,12 +12,6 @@ window.SITE = {
       "r": "Social Media, Graphic Design, Motion Design, Photography, Video",
       "m": [
         {
-          "u": "images/uploads/mx82l5fl-behancepatro.png",
-          "v": false,
-          "w": 808,
-          "h": 632
-        },
-        {
           "u": "images/uploads/mx82n0ix-upcomingfixtures.png",
           "v": false,
           "w": 1080,
@@ -88,8 +82,26 @@ window.SITE = {
           "v": false,
           "w": 1333,
           "h": 2000
+        },
+        {
+          "u": "images/uploads/mx844tlo-1728x96px-links-klein-goal.mp4",
+          "v": true,
+          "w": 1728,
+          "h": 96
+        },
+        {
+          "u": "images/uploads/mx84ug94-midseasonabo.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
         }
-      ]
+      ],
+      "cv": {
+        "u": "images/uploads/mx846fwy-behancepatro.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "be-a-legend",
@@ -118,8 +130,26 @@ window.SITE = {
           "v": false,
           "w": 1080,
           "h": 1080
+        },
+        {
+          "u": "images/uploads/mx84vre2-home.pdf",
+          "v": false,
+          "p": true,
+          "n": "Home"
+        },
+        {
+          "u": "images/uploads/mx84vytz-about.pdf",
+          "v": false,
+          "p": true,
+          "n": "About"
         }
-      ]
+      ],
+      "cv": {
+        "u": "images/uploads/mx84h2x6-be-a-legend.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "sparkx",
@@ -130,24 +160,24 @@ window.SITE = {
       "k": "t3",
       "d": "Een set templates voor aankondigingen, line-ups en eindstanden, zodat elke wedstrijd herkenbaar is.",
       "r": "Social media, Graphic design",
-      "m": []
+      "m": [],
+      "cv": {
+        "u": "images/uploads/mx84bokd-sparkxcover.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "footybelgium",
       "t": "FootyBelgium",
-      "n": "Branding FootyBelgium",
-      "c": "Branding, Social Media",
-      "y": "2025-2026",
+      "n": "Rebranding Social Media FootyBelgium",
+      "c": "Social Media, Rebranding, Sport Design",
+      "y": "2026",
       "k": "t4",
-      "d": "Een reeks posters met één grafische taal, bedoeld om samen te hangen.",
-      "r": "Branding, Social Media",
+      "d": "Rebranding social media kit FootyBelgium",
+      "r": "Graphic Design, Social Media, Sport Design",
       "m": [
-        {
-          "u": "images/uploads/mx82y5l8-socialrebrandcover.png",
-          "v": false,
-          "w": 1080,
-          "h": 1350
-        },
         {
           "u": "images/uploads/mx82vug3-footyreel.mp4",
           "v": true,
@@ -202,18 +232,253 @@ window.SITE = {
           "w": 1080,
           "h": 1350
         }
-      ]
+      ],
+      "cv": {
+        "u": "images/uploads/mx84buue-footycover.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "lancering",
-      "t": "Lancering",
-      "n": "Productlancering",
-      "c": "Campagne",
-      "y": "2024",
+      "t": "DailyRSCL",
+      "n": "Rebranding Social Media DailyRSCL",
+      "c": "Social Media, Rebranding, Sport Design",
+      "y": "2026",
       "k": "t5",
-      "d": "Campagnebeeld en uitwerking voor de lancering van een nieuw product.",
-      "r": "Campagne, Photography",
-      "m": []
+      "d": "Rebranding social media kit DailyRSCL",
+      "r": "Graphic Design, Social Media, Sport Design",
+      "m": [
+        {
+          "u": "images/uploads/mx84j42y-fulltime.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84jac3-startingxi.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j8e9-motm.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j572-goal.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j0xg-communicatie.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j35l-fixtures.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j6do-interview.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j79k-klassement.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84jbc2-transfer.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j9dm-nextup.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        }
+      ],
+      "cv": {
+        "u": "images/uploads/mx851dhf-dailyrsclcover.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
+    },
+    {
+      "id": "sport-design",
+      "t": "Sport Design",
+      "n": "Sport Design",
+      "c": "Graphic Design, Sport Design, Social Media",
+      "y": "2026",
+      "r": "Graphic Design, Sport Design, Social Media",
+      "d": "Algemene ontwerpen sport design.",
+      "k": "t1",
+      "m": [
+        {
+          "u": "images/uploads/mx84o6p3-artboard-1.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84on26-artboard-1.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84otqw-artboard-1.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84q6ro-staantmd5.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84q81a-stacer.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84q94k-staohlmd4.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84qa62-staraalmd3.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84qb8d-stawes.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84qhqw-staskb.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84qyd8-belgturki.png",
+          "v": false,
+          "w": 1600,
+          "h": 2000
+        },
+        {
+          "u": "images/uploads/mx84ryb3-wk2026-start-rodeduivels.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84sfsd-croabelgium.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84sukp-belgtune.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84t0co-belgiran.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84t5fj-belgiesenegal.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84u222-oranjemarokko.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        }
+      ],
+      "cv": {
+        "u": "images/uploads/mx8583fj-sportsthumb.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
+    },
+    {
+      "id": "branding-metaalwerken-bartels",
+      "t": "Metaalwerken Bartels",
+      "n": "Branding Metaalwerken Bartels",
+      "c": "Branding, Graphic Design",
+      "y": "2026",
+      "r": "Branding, Graphic Design",
+      "d": "Small branding voor metaalwerken bartels",
+      "k": "t3",
+      "m": [
+        {
+          "u": "images/uploads/mx84xccx-brand-proposal-metaalwerken-bartels.pdf",
+          "v": false,
+          "p": true,
+          "n": "Brand Proposal - Metaalwerken Bartels"
+        },
+        {
+          "u": "images/uploads/mx84xkq5-billboard-metaalwerkenbartels.png",
+          "v": false,
+          "w": 2000,
+          "h": 1333
+        },
+        {
+          "u": "images/uploads/mx84xlyy-logosign-metaalwerken.png",
+          "v": false,
+          "w": 2000,
+          "h": 1316
+        },
+        {
+          "u": "images/uploads/mx84xnf5-metaalwerkenbartels-mok.png",
+          "v": false,
+          "w": 2000,
+          "h": 1333
+        },
+        {
+          "u": "images/uploads/mx84xofr-penbartels.png",
+          "v": false,
+          "w": 2000,
+          "h": 1333
+        }
+      ],
+      "cv": {
+        "u": "images/uploads/mx84zeeb-bartels-cover.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     }
   ],
   "site": {
