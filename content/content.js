@@ -316,6 +316,30 @@ window.SITE = {
           "v": false,
           "w": 1701,
           "h": 1134
+        },
+        {
+          "u": "images/uploads/mx86cee6-v2-front.png",
+          "v": false,
+          "w": 1240,
+          "h": 1748
+        },
+        {
+          "u": "images/uploads/mx86cd8j-v2-front-1.png",
+          "v": false,
+          "w": 1240,
+          "h": 1748
+        },
+        {
+          "u": "images/uploads/mx86dq5r-wkchallenger-4-5-1.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx86drjw-wkchallenger-4-5-2.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
         }
       ],
       "cv": {
