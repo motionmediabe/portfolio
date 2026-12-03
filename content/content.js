@@ -180,46 +180,52 @@ window.SITE = {
           "h": 1350
         },
         {
-          "u": "images/uploads/mx84vre2-home.pdf",
+          "u": "images/uploads/mx87pnr1-home.pdf",
           "v": false,
           "p": true,
           "n": "Home"
         },
         {
-          "u": "images/uploads/mx84vytz-about.pdf",
+          "u": "images/uploads/mx87pnqk-about.pdf",
           "v": false,
           "p": true,
           "n": "About"
         },
         {
-          "u": "images/uploads/mx85qb1m-tep-brand-guidelines.pdf",
-          "v": false,
-          "p": true,
-          "n": "TEP Brand Guidelines"
-        },
-        {
-          "u": "images/uploads/mx85so5y-home.pdf",
-          "v": false,
-          "p": true,
-          "n": "Home"
-        },
-        {
-          "u": "images/uploads/mx85yzcf-frame.pdf",
+          "u": "images/uploads/mx87q2o6-frame.pdf",
           "v": false,
           "p": true,
           "n": "Frame"
         },
         {
-          "u": "images/uploads/mx85z72z-jvgrhome.png",
+          "u": "images/uploads/mx87qeku-home.pdf",
           "v": false,
-          "w": 729,
-          "h": 2000
+          "p": true,
+          "n": "Home"
         },
         {
-          "u": "images/uploads/mx85zc4t-knfchome.pdf",
+          "u": "images/uploads/mx87qjuq-knfchome.pdf",
           "v": false,
           "p": true,
           "n": "KNFCHOME"
+        },
+        {
+          "u": "images/uploads/mx87qwu8-home.pdf",
+          "v": false,
+          "p": true,
+          "n": "Home"
+        },
+        {
+          "u": "images/uploads/mx87r49c-brand-guidelines-jvgr.pdf",
+          "v": false,
+          "p": true,
+          "n": "Brand Guidelines JVGR"
+        },
+        {
+          "u": "images/uploads/mx87raan-knfc-brand-guidelines-2026.pdf",
+          "v": false,
+          "p": true,
+          "n": "KNFC_Brand_Guidelines_2026"
         }
       ],
       "cv": {
