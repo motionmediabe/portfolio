@@ -101,14 +101,14 @@ window.SITE = {
       "title": "Services",
       "items": [
         {
-          "n": "Graphic Design",
+          "n": "Grafisch Ontwerp",
           "d": "Logo, kleur, typografie en print die vertellen wie je bent.",
           "x": "Identiteit, logo’s, typografie, posters en print. Eén visuele taal die overal klopt."
         },
         {
-          "n": "Social Media",
-          "d": "Content en templates waarmee je feed meteen herkenbaar is.",
-          "x": "Templates, campagnes en content die op elke feed herkenbaar zijn, van matchday tot lancering."
+          "n": "Sport Design",
+          "d": "Matchday, kits en campagnes voor clubs en atleten.",
+          "x": "Kits, matchday-pakketten en campagnes voor clubs, bonden en atleten."
         },
         {
           "n": "UX/UI Design",
@@ -116,9 +116,9 @@ window.SITE = {
           "x": "Websites en apps die helder werken: structuur, wireframes en een interface met karakter."
         },
         {
-          "n": "Sport & clubs",
-          "d": "Matchday, kits en campagnes voor clubs en atleten.",
-          "x": "Kits, matchday-pakketten en campagnes voor clubs, bonden en atleten."
+          "n": "Social Media",
+          "d": "Content en templates waarmee je feed meteen herkenbaar is.",
+          "x": "Templates, campagnes en content die op elke feed herkenbaar zijn, van matchday tot lancering."
         },
         {
           "n": "Photography",
@@ -155,18 +155,18 @@ window.SITE = {
       ]
     },
     "marquee": {
-      "a": "Identiteit, Motion, Campagne, Verhaal, Emotie",
-      "b": "Graphic, Social, UX/UI, Photography, Video"
+      "a": "Adobe Photoshop, Adobe Illustrator, Adobe After Effects",
+      "b": "Adobe Premiere Pro, Adobe Lightroom, Figma, Wordpress"
     },
     "slogan": {
-      "a": "Jouw *idee*",
+      "a": "Jouw *passie*",
       "b": "Jouw *verhaal*",
-      "c": "Jouw *merk*"
+      "c": "Mijn *expertise*"
     },
     "cta": {
       "label": "Contact",
-      "title": "Laten we iets *maken*",
-      "text": "Heb je een project, een idee of gewoon een vraag? Vertel me jouw verhaal, dan zoeken we samen de vorm.",
+      "title": "Laten we samen jouw verhaal *schrijven*",
+      "text": "Heb je een project, een idee of gewoon een vraag? Vertel me jouw verhaal, dan zoeken we het samen uit.",
       "button": "Neem contact op →"
     },
     "contact": {
@@ -175,7 +175,7 @@ window.SITE = {
       "name": "Naam",
       "mail": "E-mail",
       "subject": "Onderwerp",
-      "subjects": "Samenwerken\nFreelance opdracht\nStage of job\nIets anders",
+      "subjects": "Samenwerken\nFreelance opdracht\nIets anders",
       "message": "Bericht",
       "send": "Verstuur bericht",
       "thanks": "Bedankt, je bericht is verstuurd. Ik antwoord je zo snel mogelijk."
@@ -190,17 +190,13 @@ window.SITE = {
         },
         {
           "l": "IG",
-          "u": ""
-        },
-        {
-          "l": "LNK",
-          "u": ""
+          "u": "https://www.instagram.com/motionmediabe"
         }
       ]
     },
     "logo": {
       "text": "RS",
-      "image": ""
+      "image": "images/uploads/mx81phpe-motionmedia.png"
     }
   }
 };
