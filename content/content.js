@@ -424,7 +424,13 @@ window.SITE = {
           "w": 1080,
           "h": 1350
         }
-      ]
+      ],
+      "cv": {
+        "u": "images/uploads/mx8583fj-sportsthumb.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "branding-metaalwerken-bartels",
