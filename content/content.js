@@ -138,7 +138,7 @@ window.SITE = {
       "image": "images/portret.jpg",
       "alt": "Portret van Rune Suys",
       "lead": "Ik ben Rune. Ik vertaal wie jij bent naar iets wat mensen kunnen zien en voelen.",
-      "text": "Mijn werk begint bij een gesprek, niet bij een logo. Ik wil weten wat je drijft en hoe mensen je mogen ervaren. Daarna pas ga ik schetsen. Ik begon in de sport, waar alles snel moet en toch klopt, maar ik werk net zo graag voor lokale zaken, creatieve initiatieven en merken die hun stem nog zoeken.",
+      "text": "Mijn werk begint bij een gesprek, niet bij een logo. Ik wil weten wat je drijft en hoe mensen je mogen ervaren. Daarna ga ik pas schetsen. Ik begon in de sport, waar alles snel moet en toch klopt, maar ik werk net zo graag voor lokale zaken, creatieve initiatieven en merken die hun stem nog zoeken.",
       "skills": [
         {
           "n": "01. Luisteren",
