@@ -317,7 +317,12 @@ window.SITE = {
           "h": 1350
         }
       ],
-      "cv": ""
+      "cv": {
+        "u": "images/uploads/mx851dhf-dailyrsclcover.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "sport-design",
