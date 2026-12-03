@@ -4,7 +4,7 @@ window.SITE = {
     {
       "id": "patro-eisden",
       "t": "Patro Eisden",
-      "n": "Social Media, Graphic Design, Motion Design, Photography, Video",
+      "n": "Patro Eisden Maasmechelen ",
       "c": "Content Creation",
       "y": "2026",
       "k": "t1",
@@ -67,8 +67,8 @@ window.SITE = {
     },
     {
       "id": "be-a-legend",
-      "t": "Internship Be A Legend",
-      "n": "Social Media, Graphic Design, Branding, UX/UI Design, Motion Design, Video",
+      "t": "Be A Legend",
+      "n": "Internship Be A Legend / Be A Rebel",
       "c": "Social Media, Graphic Design, Branding, UX/UI Design, Motion Design, Video",
       "y": "2025-2026",
       "k": "t2",
@@ -79,7 +79,7 @@ window.SITE = {
     {
       "id": "sparkx",
       "t": "Sparkx",
-      "n": "Social Media, Graphic Design, Print, Branding",
+      "n": "Sparkx",
       "c": "Social Media, Graphic Design, Print, Branding",
       "y": "2024-2026",
       "k": "t3",
@@ -90,13 +90,54 @@ window.SITE = {
     {
       "id": "footybelgium",
       "t": "FootyBelgium",
-      "n": "Branding",
+      "n": "Branding FootyBelgium",
       "c": "Branding, Social Media",
       "y": "2025-2026",
       "k": "t4",
       "d": "Een reeks posters met één grafische taal, bedoeld om samen te hangen.",
       "r": "Branding, Social Media",
-      "m": []
+      "m": [
+        {
+          "u": "images/uploads/mx82y5l8-socialrebrandcover.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82vug3-footyreel.mp4",
+          "v": true
+        },
+        {
+          "u": "images/uploads/mx82xzq9-mockup1.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82y0nb-mockup2.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82y1eu-mockup3.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82xxsj-fulltime.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82y3mj-quotepost.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82xyqd-marketvalue.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82xwqt-breaking-post.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82y4l8-saidwolves.png",
+          "v": false
+        }
+      ]
     },
     {
       "id": "lancering",
