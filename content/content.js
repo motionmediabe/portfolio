@@ -136,7 +136,13 @@ window.SITE = {
       "k": "t3",
       "d": "Een set templates voor aankondigingen, line-ups en eindstanden, zodat elke wedstrijd herkenbaar is.",
       "r": "Social media, Graphic design",
-      "m": []
+      "m": [],
+      "cv": {
+        "u": "images/uploads/mx84bokd-sparkxcover.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "footybelgium",
@@ -148,12 +154,6 @@ window.SITE = {
       "d": "Een reeks posters met één grafische taal, bedoeld om samen te hangen.",
       "r": "Branding, Social Media",
       "m": [
-        {
-          "u": "images/uploads/mx82y5l8-socialrebrandcover.png",
-          "v": false,
-          "w": 1080,
-          "h": 1350
-        },
         {
           "u": "images/uploads/mx82vug3-footyreel.mp4",
           "v": true,
@@ -208,7 +208,13 @@ window.SITE = {
           "w": 1080,
           "h": 1350
         }
-      ]
+      ],
+      "cv": {
+        "u": "images/uploads/mx84buue-footycover.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "lancering",
