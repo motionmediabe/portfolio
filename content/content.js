@@ -125,7 +125,13 @@ window.SITE = {
           "w": 1080,
           "h": 1080
         }
-      ]
+      ],
+      "cv": {
+        "u": "images/uploads/mx84h2x6-be-a-legend.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "sparkx",
@@ -147,12 +153,12 @@ window.SITE = {
     {
       "id": "footybelgium",
       "t": "FootyBelgium",
-      "n": "Branding FootyBelgium",
-      "c": "Branding, Social Media",
-      "y": "2025-2026",
+      "n": "Rebranding Social Media FootyBelgium",
+      "c": "Social Media, Rebranding, Sport Design",
+      "y": "2026",
       "k": "t4",
-      "d": "Een reeks posters met één grafische taal, bedoeld om samen te hangen.",
-      "r": "Branding, Social Media",
+      "d": "Rebranding social media kit FootyBelgium",
+      "r": "Graphic Design, Social Media, Sport Design",
       "m": [
         {
           "u": "images/uploads/mx82vug3-footyreel.mp4",
@@ -218,14 +224,82 @@ window.SITE = {
     },
     {
       "id": "lancering",
-      "t": "Lancering",
-      "n": "Productlancering",
-      "c": "Campagne",
-      "y": "2024",
+      "t": "DailyRSCL",
+      "n": "Rebranding Social Media DailyRSCL",
+      "c": "Social Media, Rebranding, Sport Design",
+      "y": "2026",
       "k": "t5",
-      "d": "Campagnebeeld en uitwerking voor de lancering van een nieuw product.",
-      "r": "Campagne, Photography",
-      "m": []
+      "d": "Rebranding social media kit DailyRSCL",
+      "r": "Graphic Design, Social Media, Sport Design",
+      "m": [
+        {
+          "u": "images/uploads/mx84j0xg-communicatie.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j2am-cover.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j35l-fixtures.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j42y-fulltime.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j572-goal.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j6do-interview.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j79k-klassement.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j8e9-motm.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84j9dm-nextup.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84jac3-startingxi.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "u": "images/uploads/mx84jbc2-transfer.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
+        }
+      ],
+      "cv": ""
     }
   ],
   "site": {
