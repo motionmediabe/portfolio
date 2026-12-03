@@ -88,6 +88,12 @@ window.SITE = {
           "v": true,
           "w": 1728,
           "h": 96
+        },
+        {
+          "u": "images/uploads/mx84ug94-midseasonabo.png",
+          "v": false,
+          "w": 1080,
+          "h": 1350
         }
       ],
       "cv": {
