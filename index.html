@@ -62,7 +62,7 @@
   <h2 class="big" id="contact-h" data-c="cta.title" data-rich>Laten we iets <span class="e">maken</span></h2>
   <p class="cta-p" data-c="cta.text">Heb je een project, een idee of gewoon een vraag? Vertel me jouw verhaal, dan zoeken we samen de vorm.</p>
   <a class="btn cta-btn" href="#contact" data-c="cta.button">Neem contact op <span aria-hidden="true">→</span></a>
-  <footer><span data-c="footer.copy">© 2026 Rune Suys</span><ul id="flinks"><li><a href="https://www.behance.net/motionmedia.be" target="_blank" rel="noopener">BE</a></li><li><a href="#top" data-c="footer.top">Naar boven</a></li></ul></footer>
+  <footer><span data-c="footer.copy">© 2026 Rune Suys</span><ul id="flinks"><li><a href="https://www.behance.net/motionmedia.be" target="_blank" rel="noopener">BE</a></li><li data-k><a href="#privacy" data-c="footer.privacy">Privacy</a></li><li data-k><a href="#top" data-c="footer.top">Naar boven</a></li></ul><p class="co" hidden></p></footer>
 </section>
 <div id="cpage" role="dialog" aria-modal="true" aria-labelledby="cp-h" hidden>
   <div class="d-top"><a class="lgo" href="#top" aria-label="Terug naar home">RS</a><button id="cx" type="button">Sluiten</button></div>
@@ -74,8 +74,17 @@
       <label><span data-c="contact.mail">E-mail</span><input name="email" type="email" required="" autocomplete="email"></label>
       <label class="full"><span data-c="contact.subject">Onderwerp</span><select name="onderwerp" id="csub"><option>Samenwerken</option><option>Freelance opdracht</option><option>Stage of job</option><option>Iets anders</option></select></label>
       <label class="full"><span data-c="contact.message">Bericht</span><textarea name="bericht" required=""></textarea></label>
+      <p class="cf-note full"><a href="#privacy" data-c="contact.privacy">Lees hoe ik met je gegevens omga in de privacyverklaring.</a></p>
       <button class="btn full-btn" type="submit" data-c="contact.send">Verstuur bericht</button>
     </form>
+</div>
+<div id="ppage" role="dialog" aria-modal="true" aria-labelledby="pp-h" hidden>
+  <div class="d-top"><a class="lgo" href="#top" aria-label="Terug naar home">RS</a><button id="px" type="button">Sluiten</button></div>
+  <p class="lab" data-c="privacy.label">Privacy</p>
+  <h2 class="big d-title" id="pp-h" data-c="privacy.title">Privacyverklaring</h2>
+  <p class="d-upd" data-c="privacy.updated">Laatst bijgewerkt: december 2026</p>
+  <div class="legal" id="pbody"></div>
+  <p class="co" hidden></p>
 </div>
 <div class="curtain" id="curtain" aria-hidden="true"><b id="cl"></b></div>
 <div id="detail" role="dialog" aria-modal="true" aria-label="Projectdetail" hidden=""></div>

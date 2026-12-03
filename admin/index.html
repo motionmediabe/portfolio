@@ -39,6 +39,8 @@ h2{font-weight:500;font-size:20px;margin-top:8px}
 .thumbs{display:flex;flex-wrap:wrap;gap:12px}
 .th{width:140px;display:grid;gap:6px;font-size:13px;color:var(--mute)}
 .th .pv{aspect-ratio:4/3;background:#222;border-radius:6px;overflow:hidden}
+.th .pdfth{display:grid;place-items:center;text-align:center;padding:8px;height:100%;font-size:13px;word-break:break-all}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px}.chk input{width:auto}
 .th img,.th video{width:100%;height:100%;object-fit:cover}
 .th div.r{display:flex;gap:4px;flex-wrap:wrap}
 .login{max-width:520px;margin:8vh auto;padding:0 20px;display:grid;gap:18px}
@@ -103,7 +105,9 @@ var SCHEMA=[
     {k:'r',l:'Rol of diensten'},
     {k:'d',l:'Omschrijving',t:'area',h:'Wat wilde de klant uitdrukken en hoe heb je dat vertaald?'},
     {k:'k',l:'Stijl zonder beeld',t:'select',opts:TONES},
-    {k:'m',l:'Beelden en video (het eerste is de cover)',t:'media'}]}]},
+    {k:'cv',l:'Cover (apart, voor op de homepage)',t:'cover',h:'Optioneel. Een foto of video die enkel als tegel op de homepage staat. Het vakje past zich aan het formaat aan (4:5, 9:16, 16:9, ...). Laat leeg om het eerste beeld hieronder als cover te gebruiken.'},
+    {k:'ci',l:'Toon de cover ook bovenaan in het project zelf',t:'check',if:'cv',h:'Uitgevinkt = de cover verschijnt enkel op de homepage.'},
+    {k:'m',l:'Beelden, video’s en PDF’s in het project',t:'media'}]}]},
  {id:'home',label:'Home',fields:[
   {t:'head',l:'Logo linksboven'},
   {k:'site.logo.image',l:'Logo (afbeelding)',t:'image',h:'Optioneel. Een PNG of SVG met transparante achtergrond werkt het best, liefst in een lichte kleur. Zonder afbeelding zie je de tekst hieronder.'},
@@ -172,6 +176,24 @@ var SCHEMA=[
   {k:'site.footer.links',t:'list',l:'Sociale links',noun:'link',title:'l',swap:'Zonder naam',
    make:function(){return{l:'Instagram',u:''}},
    fields:[{k:'l',l:'Tekst (bv. IG)'},{k:'u',l:'Adres (https://…)',h:'Laat leeg om deze link te verbergen.'}]}]},
+ {id:'company',label:'Bedrijfsgegevens',fields:[
+  {t:'head',l:'Wettelijke vermeldingen'},
+  {k:'site.company.name',l:'Naam of firmanaam',h:'Bijvoorbeeld: Rune Suys of Motion Media. Gebruik de naam zoals ze in de Kruispuntbank staat.'},
+  {k:'site.company.address',l:'Postadres',h:'Straat, nummer, postcode en gemeente.'},
+  {k:'site.company.kbo',l:'Ondernemingsnummer',h:'Bijvoorbeeld: 0123.456.789'},
+  {k:'site.company.vat',l:'Btw-nummer',h:'Bijvoorbeeld: BE 0123.456.789. Laat leeg als je niet btw-plichtig bent.'},
+  {k:'site.company.extra',l:'Extra vermelding (optioneel)',h:'Bijvoorbeeld: Btw-vrijgesteld (kleine onderneming) of je rechtsvorm en RPR.'},
+  {t:'head',l:'Waar het verschijnt'},
+  {k:'site.contact.email',l:'E-mailadres (wordt automatisch mee getoond)',h:'Dit is hetzelfde veld als bij Contact.'}]},
+ {id:'privacy',label:'Privacy',fields:[
+  {t:'head',l:'Privacyverklaring'},
+  {k:'site.privacy.label',l:'Klein label'},
+  {k:'site.privacy.title',l:'Titel'},
+  {k:'site.privacy.updated',l:'Regel met de datum'},
+  {k:'site.privacy.text',l:'Tekst',t:'area',tall:1,h:'Begin een regel met ## voor een tussentitel. Een lege regel start een nieuwe alinea. Regels die met - beginnen worden een opsomming. Typ {email} waar je e-mailadres als link moet komen. Vul hier gerust ook je adres en ondernemingsnummer aan.'},
+  {t:'head',l:'Links naar de privacyverklaring'},
+  {k:'site.footer.privacy',l:'Tekst van de link in de voettekst'},
+  {k:'site.contact.privacy',l:'Zin onder het contactformulier'}]},
  {id:'general',label:'Menu en Google',fields:[
   {t:'head',l:'Menu bovenaan'},
   {k:'site.menu.werk',l:'Menu: eerste item'},
@@ -213,11 +235,18 @@ function loginErr(e){
 }
 
 /* ---------- afbeeldingen ---------- */
+var MB=1024*1024;
+function vdim(file){return new Promise(function(res){var v=document.createElement('video'),u=URL.createObjectURL(file),done=function(x){URL.revokeObjectURL(u);res(x)};v.preload='metadata';v.muted=true;v.onloadedmetadata=function(){done({w:v.videoWidth,h:v.videoHeight})};v.onerror=function(){done({})};setTimeout(function(){done({})},8000);v.src=u})}
+async function idim(file){try{var b=await createImageBitmap(file);return{w:b.width,h:b.height}}catch(e){return{}}}
 async function prep(file,ratio){
   var t=file.type;
-  if(/^video\//.test(t)){if(file.size>25*1024*1024)throw new Error('Deze video is groter dan 25 MB. Comprimeer hem eerst.');return{blob:file,ext:(file.name.split('.').pop()||'mp4').toLowerCase(),kind:'video'}}
+  if(t==='application/pdf'||/\.pdf$/i.test(file.name||'')){
+    if(ratio)throw new Error('Hier kan enkel een foto.');
+    if(file.size>25*MB)throw new Error('Deze PDF is groter dan 25 MB. Comprimeer hem eerst.');
+    return{blob:file,ext:'pdf',kind:'pdf'}}
+  if(/^video\//.test(t)){if(file.size>25*MB)throw new Error('Deze video is groter dan 25 MB. Comprimeer hem eerst.');var d=await vdim(file);return{blob:file,ext:(file.name.split('.').pop()||'mp4').toLowerCase(),kind:'video',w:d.w,h:d.h}}
   if(!ratio&&t==='image/svg+xml')return{blob:file,ext:'svg',kind:'image'};
-  if(!ratio&&t==='image/gif')return{blob:file,ext:'gif',kind:'image'};
+  if(!ratio&&t==='image/gif'){var g=await idim(file);return{blob:file,ext:'gif',kind:'image',w:g.w,h:g.h}}
   var bmp=await createImageBitmap(file),c=document.createElement('canvas'),png=t==='image/png'&&!ratio,x=c.getContext('2d');
   if(ratio){
     var R=ratio[0]/ratio[1],cw=bmp.width,ch=bmp.height;
@@ -232,35 +261,52 @@ async function prep(file,ratio){
     x.drawImage(bmp,0,0,c.width,c.height);
   }
   var b=await new Promise(function(r){c.toBlob(r,png?'image/png':'image/jpeg',.88)});
-  return{blob:b,ext:png?'png':'jpg',kind:'image'};
+  return{blob:b,ext:png?'png':'jpg',kind:'image',w:c.width,h:c.height};
 }
 function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(blob)})}
 async function stage(file,ratio){
   var p=await prep(file,ratio),name=slug(file.name.replace(/\.[^.]+$/,'')),path='images/uploads/'+Date.now().toString(36)+'-'+name+'.'+p.ext;
   pending[path]={b64:await b64(p.blob),url:URL.createObjectURL(p.blob)};
-  return{u:path,v:p.kind==='video'};
+  return{u:path,v:p.kind==='video',p:p.kind==='pdf',w:p.w,h:p.h,n:file.name.replace(/\.[^.]+$/,'').slice(0,60)};
 }
 
 /* ---------- formulier ---------- */
 function fld(f,base){
   var p=base+f.k,v=get(data,p),h=f.h?'<small>'+E(f.h)+'</small>':'';
   if(f.t==='head')return '<h2>'+E(f.l)+'</h2>';
+  if(f.if&&!get(data,base+f.if))return '';
+  if(f.t==='check')return '<label class="chk"><input type="checkbox" data-p="'+E(p)+'"'+(v?' checked':'')+'> '+E(f.l)+'</label>'+h;
+  if(f.t==='cover')return cover(f,p,v);
   if(f.t==='list')return list(f,p);
   if(f.t==='media')return media(f,p,v||[]);
   if(f.t==='image')return image(f,p,v);
   if(f.t==='select')return '<label>'+E(f.l)+'<select data-p="'+E(p)+'">'+f.opts.map(function(o){return'<option value="'+o[0]+'"'+(v===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+h+'</label>';
-  if(f.t==='area')return '<label>'+E(f.l)+'<textarea data-p="'+E(p)+'">'+E(v)+'</textarea>'+h+'</label>';
+  if(f.t==='area')return '<label>'+E(f.l)+'<textarea data-p="'+E(p)+'"'+(f.tall?' style="min-height:460px"':'')+'>'+E(v)+'</textarea>'+h+'</label>';
   return '<label>'+E(f.l)+'<input data-p="'+E(p)+'" value="'+E(v)+'">'+h+'</label>';
 }
 function image(f,p,v){
   return '<div><label>'+E(f.l)+'</label>'+(f.h?'<small class="hint">'+E(f.h)+'</small>':'')+(v?'<div class="thumbs" style="margin-top:8px"><div class="th"><div class="pv"><img src="'+E(pv(v))+'" alt=""></div></div></div>':'<p class="hint">Nog geen foto.</p>')
    +'<div class="thumbs" style="margin-top:10px"><label class="sm" style="display:inline-block"><input type="file" accept="'+(f.ratio?'image/jpeg,image/png,image/webp':'image/*')+'" data-a="img" data-p="'+E(p)+'"'+(f.ratio?' data-r="'+f.ratio.join('x')+'"':'')+'></label>'+(v?'<button class="sm" type="button" data-a="clear" data-p="'+E(p)+'">Foto verwijderen</button>':'')+'</div></div>';
 }
+function thumb(m){
+  var ar=m.w&&m.h?' style="aspect-ratio:'+m.w+'/'+m.h+'"':'';
+  if(m.p)return '<div class="pv"><div class="pdfth">PDF<br>'+E(m.n||'')+'</div></div>';
+  return '<div class="pv"'+ar+'>'+(m.v?'<video src="'+E(pv(m.u))+'" muted></video>':'<img src="'+E(pv(m.u))+'" alt="">')+'</div>';
+}
+function fmt(m){return m&&m.w&&m.h?'<span>'+m.w+'×'+m.h+'</span>':''}
+function cover(f,p,v){
+  var has=v&&v.u;
+  return '<div><label>'+E(f.l)+'</label>'+(f.h?'<small class="hint">'+E(f.h)+'</small>':'')
+   +(has?'<div class="thumbs" style="margin-top:8px"><div class="th">'+thumb(v)+fmt(v)+'</div></div>':'<p class="hint">Geen aparte cover. Het eerste beeld hieronder wordt gebruikt.</p>')
+   +'<div class="thumbs" style="margin-top:10px"><label class="sm" style="display:inline-block"><input type="file" accept="image/*,video/mp4,video/webm" data-a="cov" data-p="'+E(p)+'"></label>'+(has?'<button class="sm" type="button" data-a="clear" data-p="'+E(p)+'">Cover verwijderen</button>':'')+'</div></div>';
+}
 function media(f,p,v){
-  return '<div><label>'+E(f.l)+'</label><div class="thumbs" style="margin-top:8px">'+(v.length?v.map(function(m,i){
-    return '<div class="th"><div class="pv">'+(m.v?'<video src="'+E(pv(m.u))+'" muted></video>':'<img src="'+E(pv(m.u))+'" alt="">')+'</div>'
-     +'<div class="r">'+(i>0?'<button class="sm" type="button" data-a="mleft" data-p="'+E(p)+'" data-i="'+i+'">'+(i===1?'Maak cover':'Naar voor')+'</button>':'<span>Cover</span>')+'<button class="sm" type="button" data-a="mdel" data-p="'+E(p)+'" data-i="'+i+'">Weg</button></div></div>'}).join(''):'<p class="hint">Nog geen beelden. De tegel toont dan de titel op een kleur.</p>')
-   +'</div><div style="margin-top:10px"><input type="file" accept="image/*,video/mp4,video/webm" multiple data-a="media" data-p="'+E(p)+'"></div></div>';
+  var cv=get(data,p.replace(/\.m$/,'.cv')),sep=!!(cv&&cv.u);
+  return '<div><label>'+E(f.l)+'</label><small class="hint">'+(sep?'De cover staat hierboven apart. Hieronder staat wat in het project zelf komt.':'Zonder aparte cover is het eerste beeld de cover op de homepage.')+' Foto, video (mp4 of webm, max. 25 MB) of PDF (max. 25 MB).</small><div class="thumbs" style="margin-top:8px">'+(v.length?v.map(function(m,i){
+    var first=(i===0&&!sep);
+    return '<div class="th">'+thumb(m)+fmt(m)
+     +'<div class="r">'+(first?'<span>Cover</span>':(i>0?'<button class="sm" type="button" data-a="mleft" data-p="'+E(p)+'" data-i="'+i+'">'+(i===1&&!sep?'Maak cover':'Naar voor')+'</button>':''))+'<button class="sm" type="button" data-a="mdel" data-p="'+E(p)+'" data-i="'+i+'">Weg</button></div></div>'}).join(''):'<p class="hint">Nog geen beelden. De tegel toont dan de titel op een kleur.</p>')
+   +'</div><div style="margin-top:10px"><input type="file" accept="image/*,video/mp4,video/webm,application/pdf" multiple data-a="media" data-p="'+E(p)+'"></div></div>';
 }
 function list(f,p){
   var a=get(data,p)||[];
@@ -281,15 +327,16 @@ function render(){
 function fieldOf(p){var out=null;SCHEMA.forEach(function(t){t.fields.forEach(function(f){if(f.t==='list'&&f.k===p)out=f})});return out}
 
 /* ---------- events ---------- */
-$('#ed').addEventListener('input',function(e){var p=e.target.dataset&&e.target.dataset.p;if(!p||e.target.type==='file')return;set(data,p,e.target.value);mark(true);
+$('#ed').addEventListener('input',function(e){var p=e.target.dataset&&e.target.dataset.p;if(!p||e.target.type==='file')return;set(data,p,e.target.type==='checkbox'?e.target.checked:e.target.value);mark(true);
   if(/\.[nl]$/.test(p)){var s=e.target.closest('details');if(s)s.querySelector('summary span').textContent=e.target.value||'Zonder naam'}});
 $('#ed').addEventListener('toggle',function(e){var d=e.target;if(d.dataset&&d.dataset.key)open[d.dataset.key]=d.open},true);
 $('#ed').addEventListener('change',async function(e){
   var el=e.target,a=el.dataset.a;if(!a||el.type!=='file'||!el.files.length)return;
   say('Bezig met verwerken…');
   try{
-    if(a==='img'){var rt=el.dataset.r?el.dataset.r.split('x').map(Number):null,r=await stage(el.files[0],rt);set(data,el.dataset.p,r.u)}
-    else{var arr=get(data,el.dataset.p)||[];for(var i=0;i<el.files.length;i++){var m=await stage(el.files[i]);arr.push({u:m.u,v:m.v})}set(data,el.dataset.p,arr)}
+    if(a==='cov'){var rc=await stage(el.files[0],null);if(rc.p)throw new Error('Een cover moet een foto of video zijn.');set(data,el.dataset.p,{u:rc.u,v:rc.v,w:rc.w,h:rc.h})}
+    else if(a==='img'){var rt=el.dataset.r?el.dataset.r.split('x').map(Number):null,r=await stage(el.files[0],rt);set(data,el.dataset.p,r.u)}
+    else{var arr=get(data,el.dataset.p)||[];for(var i=0;i<el.files.length;i++){var m=await stage(el.files[i]);arr.push(m.p?{u:m.u,v:false,p:true,n:m.n}:{u:m.u,v:m.v,w:m.w,h:m.h})}set(data,el.dataset.p,arr)}
     mark(true);say('Klaar. Vergeet niet te publiceren.','ok');
   }catch(x){say(x.message||'Dit bestand kon niet verwerkt worden.','bad')}
   render();

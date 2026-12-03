@@ -23,9 +23,10 @@ Koop bij Vimexx enkel de **domeinnaam**. Hosting heb je niet nodig.
 
 Ga naar `jouwdomein.be/admin/`. Je beheert er:
 
-- **Projecten**: titels, teksten, foto's, video's en volgorde
+- **Projecten**: titels, teksten, een aparte cover, foto's, video's, PDF's en volgorde
 - **Home**: hoofdfoto, naam, intro, visie, slogan, woordenband
 - **Services**, **About** (met portretfoto) en **Contact** (formulier, voettekst, sociale links)
+- **Privacy**: de tekst van de privacyverklaring en de links ernaar
 - **Menu en Google**: menunamen en de titel en beschrijving die Google toont
 
 Klik daarna op Publiceren. Dat wordt één wijziging in je repository en GitHub Pages zet het binnen een paar minuten live.
@@ -40,7 +41,17 @@ Eenmalig heb je een token nodig:
 4. Kies een vervaldatum (maximaal 1 jaar). Daarna maak je gewoon een nieuw token.
 5. Plak het token in de beheerpagina. Het blijft enkel in jouw browser bewaard.
 
-Foto's worden in de browser verkleind. Video's mogen maximaal 25 MB zijn.
+Foto's worden in de browser verkleind. Video's (mp4 of webm) en PDF's mogen maximaal 25 MB zijn.
+
+## Projecten: cover, formaten en PDF
+
+- **Cover (apart)**: upload per project een foto of video die enkel als tegel op de homepage staat. Met het vinkje "Toon de cover ook bovenaan in het project zelf" bepaal je of ze ook in het project verschijnt. Zonder aparte cover blijft het eerste beeld de cover, zoals voorheen.
+- **Formaat**: elk vakje past zich aan het formaat van het beeld aan (4:5, 9:16, 16:9, 1:1, ...). Het formaat wordt bij het uploaden gemeten en bewaard. In het project staan liggende beelden breed, staande beelden per twee naast elkaar op gelijke hoogte.
+- **PDF**: upload een PDF bij de beelden van een project. Op computer is ze in het project te bladeren, op telefoon en tablet verschijnt een knop om ze te openen. Een PDF kan niet als cover dienen.
+
+## Privacyverklaring
+
+De verklaring staat op `jouwdomein.be/#privacy` en je past ze aan in de CMS, tabblad Privacy. Een regel met `## ` ervoor is een tussentitel, een lege regel een nieuwe alinea en `{email}` wordt je e-mailadres als link. De link "Privacy" staat in de voettekst en onder het contactformulier. De tekst is een degelijk vertrekpunt, maar vul gerust je adres en ondernemingsnummer aan en laat ze nakijken als je zeker wil zijn.
 
 ## Contactformulier
 

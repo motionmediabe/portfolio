@@ -15,11 +15,45 @@ q('[data-src]').forEach(el=>{const v=g(el.dataset.src);if(v)el.src=v;const a=el.
 q('[data-m]').forEach(el=>{const v=g(el.dataset.m);if(v)el.dataset.t=v.split(',').map(t=>t.trim()).filter(Boolean).join(',')});
 const sv=g('services.items');if(sv&&sv.length)document.getElementById('svc').innerHTML=sv.map(i=>`<li data-x="${X(i.x)}"><span class="sn">${X(i.n)}</span><span class="sd">${X(i.d)}</span></li>`).join('');
 const sk=g('about.skills');if(sk)document.getElementById('skills').innerHTML=sk.map(i=>`<div><h3>${X(i.n)}</h3><p>${X(i.d)}</p></div>`).join('');
-const fl=g('footer.links');if(fl){const ul=document.getElementById('flinks'),last=ul.lastElementChild;[...ul.children].forEach(li=>{if(li!==last)li.remove()});
+const fl=g('footer.links');if(fl){const ul=document.getElementById('flinks'),last=ul.querySelector('[data-k]');[...ul.children].forEach(li=>{if(!li.hasAttribute('data-k'))li.remove()});
  fl.filter(l=>l.l&&l.u).forEach(l=>{const li=document.createElement('li'),a=document.createElement('a');a.textContent=l.l;a.href=l.u;if(/^https?:/.test(l.u)){a.target='_blank';a.rel='noopener'}li.append(a);ul.insertBefore(li,last)})}
 const ct=g('contact.text'),cm=document.getElementById('cmail');
 cm.innerHTML=(ct!=null?ct:'Heb je een project, een idee of gewoon een vraag? Vul het formulier in of mail me rechtstreeks op {email}.').split('{email}').map(X).join(`<a href="mailto:${X(MAIL)}">${X(MAIL)}</a>`);
 const so=g('contact.subjects');if(so){const o=String(so).split('\n').map(t=>t.trim()).filter(Boolean);if(o.length)document.getElementById('csub').innerHTML=o.map(t=>`<option>${X(t)}</option>`).join('')}
+const PVD=`## Wie ben ik
+Deze website is van Rune Suys, ontwerper. Ik ben verantwoordelijk voor de verwerking van je persoonsgegevens. Je bereikt me op {email}.
+
+## Welke gegevens ik verzamel
+Enkel wat je zelf doorgeeft via het contactformulier of per mail: je naam, je e-mailadres, het gekozen onderwerp en je bericht. Ik gebruik geen tracking, geen analysetools en geen advertentiecookies.
+
+## Waarom ik die gegevens gebruik
+Om je vraag te beantwoorden en, als we samenwerken, om offertes en afspraken op te volgen. Ik doe dat op basis van mijn gerechtvaardigd belang om op je vraag te antwoorden en, bij een opdracht, om de overeenkomst uit te voeren.
+
+## Hoelang ik ze bewaar
+Berichten bewaar ik niet langer dan nodig, in principe maximaal twee jaar na ons laatste contact. Gegevens die ik wettelijk moet bewaren, zoals facturen, bewaar ik zolang de wet dat vraagt.
+
+## Met wie ik ze deel
+Ik verkoop je gegevens nooit. Om de site en het contact te laten werken, gebruik ik wel een paar diensten:
+- GitHub Pages zorgt voor de hosting van deze site. Bij elk bezoek kan GitHub technische gegevens zoals je IP-adres verwerken.
+- Het contactformulier opent je mailprogramma, of verstuurt je bericht via de formulierdienst Formspree. Welke van de twee gebruikt wordt, hangt af van hoe het formulier is ingesteld.
+- Mijn mailprovider ontvangt en bewaart de mails die je me stuurt.
+Sommige van die diensten kunnen gegevens buiten de Europese Economische Ruimte verwerken, met de waarborgen die de AVG daarvoor voorziet.
+
+## Cookies en externe links
+Deze site plaatst geen cookies en laadt zijn lettertypes zelf in. Links naar Behance, Instagram en andere sites brengen je naar externe websites met een eigen privacybeleid.
+
+## Jouw rechten
+Je kan altijd vragen om je gegevens in te zien, te verbeteren, te laten verwijderen, de verwerking te beperken of er bezwaar tegen te maken. Mail me daarvoor op {email}. Ben je niet tevreden met mijn antwoord, dan kan je een klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).
+
+## Wijzigingen
+Als er iets verandert aan de manier waarop ik met gegevens omga, pas ik deze tekst aan. De datum bovenaan toont wanneer dat voor het laatst gebeurde.`;
+const pb=document.getElementById('pbody'),pt=g('privacy.text'),fillM=(el,s)=>String(s).split('{email}').forEach((x,i)=>{if(i){const a=document.createElement('a');a.href='mailto:'+MAIL;a.textContent=MAIL;el.append(a)}el.append(x)});
+if(pb){String(pt!=null?pt:PVD).split(/\n\s*\n/).forEach(b=>{const ls=b.trim().split('\n').map(l=>l.trim()).filter(Boolean);while(ls.length){const l=ls[0];
+ if(/^##\s/.test(l)){const h=document.createElement('h3');h.textContent=l.replace(/^##\s*/,'');pb.append(h);ls.shift()}
+ else if(/^[-•]\s/.test(l)){const ul=document.createElement('ul');while(ls.length&&/^[-•]\s/.test(ls[0])){const li=document.createElement('li');fillM(li,ls.shift().replace(/^[-•]\s*/,''));ul.append(li)}pb.append(ul)}
+ else{const buf=[];while(ls.length&&!/^(##\s|[-•]\s)/.test(ls[0]))buf.push(ls.shift());const p=document.createElement('p');fillM(p,buf.join(' '));pb.append(p)}}})}
+const co=g('company')||{},cp=[co.name,co.address,co.kbo&&'Ondernemingsnummer '+String(co.kbo).replace(/^ondernemingsnummer\s*/i,''),co.vat&&'BTW '+String(co.vat).replace(/^btw\s*/i,''),co.extra].filter(x=>x&&String(x).trim());
+if(cp.length){cp.push(MAIL);q('.co').forEach(el=>{cp.forEach(t=>{const s=document.createElement('span');s.textContent=t;el.append(s)});el.hidden=false})}
 if(SS.meta){if(SS.meta.title)document.title=SS.meta.title;const d=document.querySelector('meta[name=description]');if(d&&SS.meta.description)d.content=SS.meta.description}
 })();
 
@@ -51,9 +85,10 @@ document.querySelectorAll('.sec-head h2,.cta .big,#svc-h').forEach(h=>{sw(h);h.q
 /* projecten (uit het CMS) */
 const S=window.SITE,P=S.projects;
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const med=m=>m.v?`<video src="${E(m.u)}" muted autoplay loop playsinline></video>`:`<img src="${E(m.u)}" alt="" loading="lazy">`;
+const ratio=m=>m&&m.w&&m.h?m.w/m.h:0,coverOf=p=>p.cv&&p.cv.u?p.cv:(p.m.find(x=>!x.p)||null);
+const med=(m,det,eager)=>m.v?`<video src="${E(m.u)}" muted autoplay loop playsinline${det?' controls controlslist="nodownload" preload="metadata"':''}></video>`:`<img src="${E(m.u)}" alt="" loading="${eager?'eager':'lazy'}" decoding="async">`;
 const tr=$('track'),hs=$('hs'),bar=$('hs-bar'),cnt=$('hs-n');let cards=[],tick=0;
-const card=(p,i)=>`<a class="pc" href="#project-${E(p.id)}"><div class="tile ${E(p.k)}">${p.m[0]?med(p.m[0]):'<div class="t">'+E(p.t)+'</div>'}</div><div class="cap"><small>N° ${String(i+1).padStart(2,'0')}</small><b>${E(p.n)}</b><span>${E(p.c)} · ${E(p.y)}</span></div></a>`;
+const card=(p,i)=>{const c=coverOf(p),r=ratio(c);return `<a class="pc"${r?` style="--r:${r.toFixed(4)}"`:''} href="#project-${E(p.id)}"><div class="tile ${E(p.k)}">${c?med(c,0,1):'<div class="t">'+E(p.t)+'</div>'}</div><div class="cap"><small>N° ${String(i+1).padStart(2,'0')}</small><b>${E(p.n)}</b><span>${E(p.c)} · ${E(p.y)}</span></div></a>`};
 function size(){if(!RM)hs.style.height=Math.max(innerHeight,tr.scrollWidth-innerWidth+innerHeight)+'px'}
 function upd(){tick=0;if(RM)return;const r=hs.getBoundingClientRect(),m=Math.max(1,hs.offsetHeight-innerHeight),p=Math.min(1,Math.max(0,-r.top/m)),n=P.length;
 tr.style.transform=`translateX(${-p*Math.max(0,tr.scrollWidth-innerWidth)}px)`;bar.style.transform=`scaleX(${p})`;
@@ -62,24 +97,39 @@ cards.forEach(c=>{const b=c.getBoundingClientRect();const q=Math.max(-1,Math.min
 function draw(){tr.innerHTML=P.map(card).join('');cards=[...tr.children];size();upd()}
 const req=()=>{if(!tick)tick=requestAnimationFrame(()=>{upd();fx()})};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{size();req()});addEventListener('load',()=>{size();upd();fx()});draw();
+/* ontbreekt het formaat van een cover in de gegevens, dan meten we het zodra het beeld geladen is */
+const fixR=e=>{const t=e.target,pc=t&&t.closest&&t.closest('.pc');if(!pc)return;if(!pc.style.getPropertyValue('--r')){const w=t.naturalWidth||t.videoWidth,h=t.naturalHeight||t.videoHeight;if(w&&h)pc.style.setProperty('--r',(w/h).toFixed(4))}size();upd()};
+tr.addEventListener('load',fixR,true);tr.addEventListener('loadedmetadata',fixR,true);
 /* detailpagina via #project-naam */
 const det=$('detail');
 let curKey='home',busy=false,again=false;
-const key=()=>{const m=location.hash.match(/^#project-([a-z0-9-]+)$/);return location.hash==='#contact'?'contact':(m&&P.some(p=>p.id===m[1])?'project-'+m[1]:'home')};
-const lbl=()=>{const k=key();return k==='contact'?'Contact':k==='home'?'Rune Suys':(P.find(p=>'project-'+p.id===k)||{}).t||''};
+const key=()=>{const m=location.hash.match(/^#project-([a-z0-9-]+)$/);return location.hash==='#contact'?'contact':location.hash==='#privacy'?'privacy':(m&&P.some(p=>p.id===m[1])?'project-'+m[1]:'home')};
+const lbl=()=>{const k=key();return k==='contact'?'Contact':k==='privacy'?'Privacy':k==='home'?'Rune Suys':(P.find(p=>'project-'+p.id===k)||{}).t||''};
 function go(){const k=key();if(k===curKey&&!busy)return;if(RM){render();curKey=k;return}if(busy){again=true;return}busy=true;document.body.classList.add('cv');
 const c=$('curtain'),l=$('cl');l.textContent=lbl();c.classList.add('on');c.style.transition='none';c.style.transform='translateY(101%)';c.offsetHeight;
 c.style.transition='transform .6s cubic-bezier(.76,0,.24,1)';c.style.transform='translateY(0)';c.classList.add('lb');
 setTimeout(()=>{render();curKey=key();fx();c.classList.remove('lb');c.style.transform='translateY(-101%)';
 setTimeout(()=>{c.style.transition='none';c.style.transform='translateY(101%)';c.classList.remove('on');busy=false;document.body.classList.remove('cv');if(again){again=false;go()}},650)},900)}
 function closeD(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='werk'}go()}
-function render(){const cp=$('cpage');if(location.hash==='#contact'){det.hidden=true;cp.hidden=false;document.documentElement.classList.add('lock');cp.scrollTop=0;$('cx').focus();return}cp.hidden=true;
+/* detailraster: elk vakje krijgt de verhouding van zijn beeld (4:5, 9:16, 16:9, ...). Liggende beelden staan breed, staande beelden per twee naast elkaar op gelijke hoogte, PDF's breed. */
+function grid(p){const dm=p.cv&&p.cv.u&&p.ci?[p.cv].concat(p.m):p.m,F=4/3;
+if(!dm.length)return `<div class="drow wide"><div class="tile ${E(p.k)}" style="--r:1.7778"><div class="t">${E(p.t)}</div></div></div><div class="drow"><div class="tile ${p.k=='t1'?'t3':'t1'}" style="--r:1.3334"></div><div class="tile t2" style="--r:1.3334"></div></div>`;
+const T=(x,r)=>`<div class="tile ${E(p.k)}" style="--r:${r.toFixed(4)}"${ratio(x)?'':' data-u'}>${med(x,1)}</div>`;let h='',i=0;
+while(i<dm.length){const x=dm[i];
+if(x.p){h+=`<div class="pdf"><object data="${E(x.u)}#toolbar=0&navpanes=0" type="application/pdf" aria-label="${E(x.n||'PDF')}"></object><a class="pdf-open" href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n||'PDF')} openen ↗</a></div>`;i++;continue}
+const r=ratio(x)||F;if(r>=1.45){h+=`<div class="drow wide">${T(x,r)}</div>`;i++;continue}
+const y=dm[i+1],r2=y&&!y.p?(ratio(y)||F):0;
+if(y&&!y.p&&r2<1.45){h+=`<div class="drow">${T(x,r)}${T(y,r2)}</div>`;i+=2}else{h+=`<div class="drow one">${T(x,r)}</div>`;i++}}
+return h}
+const fixD=e=>{const t=e.target,tl=t&&t.closest&&t.closest('.tile[data-u]');if(!tl)return;const w=t.naturalWidth||t.videoWidth,h=t.naturalHeight||t.videoHeight;if(w&&h){tl.style.setProperty('--r',(w/h).toFixed(4));tl.removeAttribute('data-u')}};
+det.addEventListener('load',fixD,true);det.addEventListener('loadedmetadata',fixD,true);
+function render(){const cp=$('cpage'),pp=$('ppage');if(location.hash==='#privacy'){det.hidden=true;cp.hidden=true;pp.hidden=false;document.documentElement.classList.add('lock');pp.scrollTop=0;$('px').focus();return}pp.hidden=true;if(location.hash==='#contact'){det.hidden=true;cp.hidden=false;document.documentElement.classList.add('lock');cp.scrollTop=0;$('cx').focus();return}cp.hidden=true;
 const m=location.hash.match(/^#project-([a-z0-9-]+)$/),i=m?P.findIndex(p=>p.id===m[1]):-1;
 if(i<0){det.hidden=true;document.documentElement.classList.remove('lock');return}
-const p=P[i],n=P[(i+1)%P.length],g=p.m.length?p.m.map(x=>`<div class="tile ${E(p.k)}">${med(x)}</div>`).join(''):`<div class="tile ${E(p.k)}"><div class="t">${E(p.t)}</div></div><div class="tile ${p.k=='t1'?'t3':'t1'}"></div><div class="tile t2"></div>`;
+const p=P[i],n=P[(i+1)%P.length],g=grid(p);
 det.innerHTML=`<div class="d-top"><a class="lgo" href="#top" aria-label="Terug naar home">${LGH()}</a><button id="dx" type="button">Sluiten</button></div><h2 class="big d-title">${E(p.t)}</h2><div class="d-meta"><span>${E(p.c)}</span><span>${E(p.y)}</span><span>${E(p.r)}</span></div><p class="d-intro">${E(p.d)}</p><div class="d-grid">${g}</div><a class="d-next" href="#project-${E(n.id)}"><span>Volgend project</span><b>${E(n.n)}</b></a>`;
 det.hidden=false;document.documentElement.classList.add('lock');det.scrollTop=0;const x=$('dx');x.onclick=closeD;x.focus()}
-$('cx').onclick=closeD;addEventListener('hashchange',go);addEventListener('keydown',e=>{if(e.key==='Escape'&&(!det.hidden||!$('cpage').hidden))closeD()});
+$('cx').onclick=closeD;$('px').onclick=closeD;addEventListener('hashchange',go);addEventListener('keydown',e=>{if(e.key==='Escape'&&(!det.hidden||!$('cpage').hidden||!$('ppage').hidden))closeD()});
 const SX={'Graphic Design':'Identiteit, logo’s, typografie, posters en print. Eén visuele taal die overal klopt.','Social Media':'Templates, campagnes en content die op elke feed herkenbaar zijn, van matchday tot lancering.','UX/UI Design':'Websites en apps die helder werken: structuur, wireframes en een interface met karakter.','Sport Design':'Kits, matchday-pakketten en campagnes voor clubs, bonden en atleten.','Photography':'Beeld dat bij het ontwerp past: portret, product en actie.','Motion Design':'Animatie voor scherm, LED en social, van korte loops tot een volledig matchday-pakket.'};
 document.querySelectorAll('.svc li').forEach(li=>{const p=document.createElement('p');p.className='sx';p.textContent=li.dataset.x!=null?li.dataset.x:(SX[li.querySelector('.sn').textContent]||'');li.appendChild(p);li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-expanded','false');const t=()=>{li.setAttribute('aria-expanded',li.classList.toggle('open'))};li.onclick=t;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
 document.getElementById('cf').onsubmit=e=>{e.preventDefault();const fm=e.target,f=new FormData(fm),act=(S.formAction||'').trim(),st=$('cs');
@@ -92,7 +142,7 @@ if(!RM&&bq){const wr=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f
 let ly=0,vs=0,ly2=scrollY,fr=0;const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 function fx(){if(RM)return;const y=scrollY,H=innerHeight,mx=document.documentElement.scrollHeight-H;
 vs+=((y-ly2)-vs)*.25;ly2=y;const sk=cl(vs*-.15,-9,9),ct=document.querySelector('.cta').getBoundingClientRect().top;
-document.body.classList.toggle('inv',$('cpage').hidden&&det.hidden&&ct<H*.6);
+document.body.classList.toggle('inv',$('cpage').hidden&&$('ppage').hidden&&det.hidden&&ct<H*.6);
 if(Math.abs(vs)>.2&&!fr){fr=1;requestAnimationFrame(()=>{fr=0;fx()})}
 prog.style.transform='scaleX('+(mx>0?cl(y/mx,0,1):0)+')';
 if(Math.abs(y-ly)>6){nav.classList.toggle('hide',y>ly&&y>160);ly=y}
@@ -111,5 +161,5 @@ if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){const c=document
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;c.classList.add('on');const el=e.target.closest&&e.target.closest('a,button,input,select,textarea,.svc li'),pc=e.target.closest&&e.target.closest('.pc');c.classList.toggle('h',!!el&&!pc);c.classList.toggle('v',!!pc);const t=pc?'Bekijk':'';if(c.textContent!==t)c.textContent=t});
 document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('on'));
 (function l(){x+=(tx-x)*.18;y+=(ty-y)*.18;c.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';requestAnimationFrame(l)})()}
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.lgo');if(!a)return;e.preventDefault();if(!det.hidden||!$('cpage').hidden){closeD();setTimeout(()=>scrollTo(0,0),1000);return}scrollTo({top:0,behavior:RM?'auto':'smooth'})});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.lgo');if(!a)return;e.preventDefault();if(!det.hidden||!$('cpage').hidden||!$('ppage').hidden){closeD();setTimeout(()=>scrollTo(0,0),1000);return}scrollTo({top:0,behavior:RM?'auto':'smooth'})});
 render();fx();

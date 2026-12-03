@@ -13,55 +13,81 @@ window.SITE = {
       "m": [
         {
           "u": "images/uploads/mx82l5fl-behancepatro.png",
-          "v": false
+          "v": false,
+          "w": 808,
+          "h": 632
         },
         {
           "u": "images/uploads/mx82n0ix-upcomingfixtures.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82o65n-startingxi.png",
-          "v": false
+          "v": false,
+          "w": 2000,
+          "h": 1250
         },
         {
           "u": "images/uploads/mx82oux9-full-1.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82okcc-serpatmd.png",
-          "v": false
+          "v": false,
+          "w": 1600,
+          "h": 2000
         },
         {
           "u": "images/uploads/mx82qhp7-patgentmd.png",
-          "v": false
+          "v": false,
+          "w": 1600,
+          "h": 2000
         },
         {
           "u": "images/uploads/mx82r7bx-sys05062.jpg",
-          "v": false
+          "v": false,
+          "w": 1333,
+          "h": 2000
         },
         {
           "u": "images/uploads/mx82r7kv-sys05067.jpg",
-          "v": false
+          "v": false,
+          "w": 1333,
+          "h": 2000
         },
         {
           "u": "images/uploads/mx82r7qq-sys05075.jpg",
-          "v": false
+          "v": false,
+          "w": 1333,
+          "h": 2000
         },
         {
           "u": "images/uploads/mx82r7wc-sys05116.jpg",
-          "v": false
+          "v": false,
+          "w": 1333,
+          "h": 2000
         },
         {
           "u": "images/uploads/mx82r83p-sys05120.jpg",
-          "v": false
+          "v": false,
+          "w": 1333,
+          "h": 2000
         },
         {
           "u": "images/uploads/mx82r89k-sys05129.jpg",
-          "v": false
+          "v": false,
+          "w": 1333,
+          "h": 2000
         },
         {
           "u": "images/uploads/mx82r8p1-sys05148.jpg",
-          "v": false
+          "v": false,
+          "w": 1333,
+          "h": 2000
         }
       ]
     },
@@ -77,15 +103,21 @@ window.SITE = {
       "m": [
         {
           "u": "images/uploads/mx83139j-be-a-rebel-sitepost.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx831my2-gezin-9-16-fh.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1920
         },
         {
           "u": "images/uploads/mx831nqj-zon-1-1-fh.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1080
         }
       ]
     },
@@ -112,43 +144,63 @@ window.SITE = {
       "m": [
         {
           "u": "images/uploads/mx82y5l8-socialrebrandcover.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82vug3-footyreel.mp4",
-          "v": true
+          "v": true,
+          "w": 1080,
+          "h": 1920
         },
         {
           "u": "images/uploads/mx82xzq9-mockup1.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82y0nb-mockup2.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82y1eu-mockup3.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82xxsj-fulltime.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82y3mj-quotepost.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82xyqd-marketvalue.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82xwqt-breaking-post.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         },
         {
           "u": "images/uploads/mx82y4l8-saidwolves.png",
-          "v": false
+          "v": false,
+          "w": 1080,
+          "h": 1350
         }
       ]
     },
@@ -274,7 +326,8 @@ window.SITE = {
       "subjects": "Samenwerken\nFreelance opdracht\nIets anders",
       "message": "Bericht",
       "send": "Verstuur bericht",
-      "thanks": "Bedankt, je bericht is verstuurd. Ik antwoord je zo snel mogelijk."
+      "thanks": "Bedankt, je bericht is verstuurd. Ik antwoord je zo snel mogelijk.",
+      "privacy": "Lees hoe ik met je gegevens omga in de privacyverklaring."
     },
     "footer": {
       "copy": "© 2026 Rune Suys",
@@ -288,11 +341,25 @@ window.SITE = {
           "l": "IG",
           "u": "https://www.instagram.com/motionmediabe"
         }
-      ]
+      ],
+      "privacy": "Privacy"
     },
     "logo": {
       "text": "RS",
       "image": "images/uploads/mx81phpe-motionmedia.png"
+    },
+    "privacy": {
+      "label": "Privacy",
+      "title": "Privacyverklaring",
+      "updated": "Laatst bijgewerkt: december 2026",
+      "text": "## Wie ben ik\nDeze website is van Rune Suys, ontwerper. Ik ben verantwoordelijk voor de verwerking van je persoonsgegevens. Je bereikt me op {email}.\n\n## Welke gegevens ik verzamel\nEnkel wat je zelf doorgeeft via het contactformulier of per mail: je naam, je e-mailadres, het gekozen onderwerp en je bericht. Ik gebruik geen tracking, geen analysetools en geen advertentiecookies.\n\n## Waarom ik die gegevens gebruik\nOm je vraag te beantwoorden en, als we samenwerken, om offertes en afspraken op te volgen. Ik doe dat op basis van mijn gerechtvaardigd belang om op je vraag te antwoorden en, bij een opdracht, om de overeenkomst uit te voeren.\n\n## Hoelang ik ze bewaar\nBerichten bewaar ik niet langer dan nodig, in principe maximaal twee jaar na ons laatste contact. Gegevens die ik wettelijk moet bewaren, zoals facturen, bewaar ik zolang de wet dat vraagt.\n\n## Met wie ik ze deel\nIk verkoop je gegevens nooit. Om de site en het contact te laten werken, gebruik ik wel een paar diensten:\n- GitHub Pages zorgt voor de hosting van deze site. Bij elk bezoek kan GitHub technische gegevens zoals je IP-adres verwerken.\n- Het contactformulier opent je mailprogramma, of verstuurt je bericht via de formulierdienst Formspree. Welke van de twee gebruikt wordt, hangt af van hoe het formulier is ingesteld.\n- Mijn mailprovider ontvangt en bewaart de mails die je me stuurt.\nSommige van die diensten kunnen gegevens buiten de Europese Economische Ruimte verwerken, met de waarborgen die de AVG daarvoor voorziet.\n\n## Cookies en externe links\nDeze site plaatst geen cookies en laadt zijn lettertypes zelf in. Links naar Behance, Instagram en andere sites brengen je naar externe websites met een eigen privacybeleid.\n\n## Jouw rechten\nJe kan altijd vragen om je gegevens in te zien, te verbeteren, te laten verwijderen, de verwerking te beperken of er bezwaar tegen te maken. Mail me daarvoor op {email}. Ben je niet tevreden met mijn antwoord, dan kan je een klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).\n\n## Wijzigingen\nAls er iets verandert aan de manier waarop ik met gegevens omga, pas ik deze tekst aan. De datum bovenaan toont wanneer dat voor het laatst gebeurde."
+    },
+    "company": {
+      "name": "",
+      "address": "",
+      "kbo": "",
+      "vat": "",
+      "extra": ""
     }
   }
 };
