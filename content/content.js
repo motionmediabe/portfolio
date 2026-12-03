@@ -1,5 +1,5 @@
 window.SITE = {
-  "formAction": "info@motion-media.be",
+  "formAction": "",
   "projects": [
     {
       "id": "patro-eisden",
@@ -10,16 +10,7 @@ window.SITE = {
       "k": "t1",
       "d": "Animatie voor vier LED-borden langs het veld. STARTING wordt van buiten beeld naar binnen getrokken, daarna zoomt XI in beeld.",
       "r": "Social Media, Graphic Design, Motion Design, Photography, Video",
-      "m": [
-        {
-          "u": "images/uploads/mx818581-behancepatro.png",
-          "v": false
-        },
-        {
-          "u": "images/uploads/mx817jgq-serpatmd.png",
-          "v": false
-        }
-      ]
+      "m": []
     },
     {
       "id": "be-a-legend",
@@ -125,7 +116,7 @@ window.SITE = {
           "x": "Websites en apps die helder werken: structuur, wireframes en een interface met karakter."
         },
         {
-          "n": "Sport Design",
+          "n": "Sport & clubs",
           "d": "Matchday, kits en campagnes voor clubs en atleten.",
           "x": "Kits, matchday-pakketten en campagnes voor clubs, bonden en atleten."
         },
@@ -143,7 +134,7 @@ window.SITE = {
     },
     "about": {
       "title": "About",
-      "sub": "Gebaseerd in Limburg",
+      "sub": "Gebaseerd in Vlaanderen",
       "image": "images/portret.jpg",
       "alt": "Portret van Rune Suys",
       "lead": "Ik ben Rune. Ik vertaal wie jij bent naar iets wat mensen kunnen zien en voelen.",
@@ -174,7 +165,7 @@ window.SITE = {
     },
     "cta": {
       "label": "Contact",
-      "title": "Laten we samen verhalen *schrijven*",
+      "title": "Laten we iets *maken*",
       "text": "Heb je een project, een idee of gewoon een vraag? Vertel me jouw verhaal, dan zoeken we samen de vorm.",
       "button": "Neem contact op →"
     },
@@ -206,6 +197,10 @@ window.SITE = {
           "u": ""
         }
       ]
+    },
+    "logo": {
+      "text": "RS",
+      "image": ""
     }
   }
 };

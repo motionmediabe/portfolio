@@ -1,9 +1,11 @@
 const $=id=>document.getElementById(id);document.body.prepend($('tpl').content.cloneNode(true));
 /* teksten en foto's uit het CMS (content/content.js). Ontbreekt iets, dan blijft de tekst uit index.html staan. */
 const SS=(window.SITE&&window.SITE.site)||{},MAIL=(SS.contact&&SS.contact.email)||'info@motion-media.be';
+const LOGO=(SS.logo&&SS.logo.image)||'',LT=(SS.logo&&SS.logo.text)||'RS',LGH=()=>LOGO?`<img src="${LOGO.replace(/"/g,'')}" alt="${[(SS.hero||{}).first,(SS.hero||{}).last].filter(Boolean).join(' ').replace(/[<>"]/g,'')||'Logo'}">`:LT.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 (function(){
 const g=p=>p.split('.').reduce((a,k)=>a==null?a:a[k],SS),X=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),rich=s=>X(s).replace(/\*([^*]+)\*/g,'<span class="e">$1</span>');
 const q=s=>document.querySelectorAll(s);
+q('.lgo').forEach(el=>{el.innerHTML=LGH()});
 q('[data-c]').forEach(el=>{const v=g(el.dataset.c);if(v==null)return;
  if('rich' in el.dataset)el.innerHTML=rich(v);
  else if('paras' in el.dataset){const a=String(v).split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean);el.textContent=a[0]||'';let last=el;a.slice(1).forEach(t=>{const p=document.createElement('p');p.textContent=t;last.after(p);last=p})}
@@ -75,7 +77,7 @@ function render(){const cp=$('cpage');if(location.hash==='#contact'){det.hidden=
 const m=location.hash.match(/^#project-([a-z0-9-]+)$/),i=m?P.findIndex(p=>p.id===m[1]):-1;
 if(i<0){det.hidden=true;document.documentElement.classList.remove('lock');return}
 const p=P[i],n=P[(i+1)%P.length],g=p.m.length?p.m.map(x=>`<div class="tile ${E(p.k)}">${med(x)}</div>`).join(''):`<div class="tile ${E(p.k)}"><div class="t">${E(p.t)}</div></div><div class="tile ${p.k=='t1'?'t3':'t1'}"></div><div class="tile t2"></div>`;
-det.innerHTML=`<div class="d-top"><b>RS</b><button id="dx" type="button">Sluiten</button></div><h2 class="big d-title">${E(p.t)}</h2><div class="d-meta"><span>${E(p.c)}</span><span>${E(p.y)}</span><span>${E(p.r)}</span></div><p class="d-intro">${E(p.d)}</p><div class="d-grid">${g}</div><a class="d-next" href="#project-${E(n.id)}"><span>Volgend project</span><b>${E(n.n)}</b></a>`;
+det.innerHTML=`<div class="d-top"><a class="lgo" href="#top" aria-label="Terug naar home">${LGH()}</a><button id="dx" type="button">Sluiten</button></div><h2 class="big d-title">${E(p.t)}</h2><div class="d-meta"><span>${E(p.c)}</span><span>${E(p.y)}</span><span>${E(p.r)}</span></div><p class="d-intro">${E(p.d)}</p><div class="d-grid">${g}</div><a class="d-next" href="#project-${E(n.id)}"><span>Volgend project</span><b>${E(n.n)}</b></a>`;
 det.hidden=false;document.documentElement.classList.add('lock');det.scrollTop=0;const x=$('dx');x.onclick=closeD;x.focus()}
 $('cx').onclick=closeD;addEventListener('hashchange',go);addEventListener('keydown',e=>{if(e.key==='Escape'&&(!det.hidden||!$('cpage').hidden))closeD()});
 const SX={'Graphic Design':'Identiteit, logo’s, typografie, posters en print. Eén visuele taal die overal klopt.','Social Media':'Templates, campagnes en content die op elke feed herkenbaar zijn, van matchday tot lancering.','UX/UI Design':'Websites en apps die helder werken: structuur, wireframes en een interface met karakter.','Sport Design':'Kits, matchday-pakketten en campagnes voor clubs, bonden en atleten.','Photography':'Beeld dat bij het ontwerp past: portret, product en actie.','Motion Design':'Animatie voor scherm, LED en social, van korte loops tot een volledig matchday-pakket.'};
@@ -109,4 +111,5 @@ if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){const c=document
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;c.classList.add('on');const el=e.target.closest&&e.target.closest('a,button,input,select,textarea,.svc li'),pc=e.target.closest&&e.target.closest('.pc');c.classList.toggle('h',!!el&&!pc);c.classList.toggle('v',!!pc);const t=pc?'Bekijk':'';if(c.textContent!==t)c.textContent=t});
 document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('on'));
 (function l(){x+=(tx-x)*.18;y+=(ty-y)*.18;c.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';requestAnimationFrame(l)})()}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.lgo');if(!a)return;e.preventDefault();if(!det.hidden||!$('cpage').hidden){closeD();setTimeout(()=>scrollTo(0,0),1000);return}scrollTo({top:0,behavior:RM?'auto':'smooth'})});
 render();fx();

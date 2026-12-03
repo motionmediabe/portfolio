@@ -173,3 +173,6 @@ nav li:last-child a{border:1px solid var(--accent);border-radius:999px;padding:0
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>*{animation:none}.hs{height:auto}.hs-stick{position:static;height:auto;overflow-x:auto}.rv{opacity:1!important;transform:none!important}.sp .wi{transform:none}.portrait.rv{clip-path:none!important}.sec-head::before{transform:none}.prog,.curtain{display:none}.scene{height:auto}.scene-in{position:static;height:auto;display:block;padding:var(--s7) 0}.sl{padding:0 var(--pad)}.svc li{opacity:1;translate:none}}
 
 .hero.wrap{max-width:none;padding-left:calc(max(0px,(100vw - 1760px)/2) + var(--pad));padding-right:calc(max(0px,(100vw - 1760px)/2) + var(--pad))}
+
+.d-top .lgo{font-stretch:125%;font-weight:700;color:var(--ink);text-decoration:none}
+.lgo img{height:30px;width:auto;max-width:180px;display:block}

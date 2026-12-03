@@ -105,6 +105,9 @@ var SCHEMA=[
     {k:'k',l:'Stijl zonder beeld',t:'select',opts:TONES},
     {k:'m',l:'Beelden en video (het eerste is de cover)',t:'media'}]}]},
  {id:'home',label:'Home',fields:[
+  {t:'head',l:'Logo linksboven'},
+  {k:'site.logo.image',l:'Logo (afbeelding)',t:'image',h:'Optioneel. Een PNG of SVG met transparante achtergrond werkt het best, liefst in een lichte kleur. Zonder afbeelding zie je de tekst hieronder.'},
+  {k:'site.logo.text',l:'Logotekst (als er geen afbeelding is)'},
   {t:'head',l:'Hoofdfoto en naam'},
   {k:'site.hero.image',l:'Hoofdfoto',t:'image',ratio:[1160,1449],h:'Staand (4:5) werkt het best, met je gezicht in het bovenste deel. Andere formaten worden automatisch bijgesneden.'},
   {k:'site.hero.label',l:'Klein label boven de naam'},
