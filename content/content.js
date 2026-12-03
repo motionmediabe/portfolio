@@ -1,5 +1,5 @@
 window.SITE = {
-  "formAction": "",
+  "formAction": "info@motion-media.be",
   "projects": [
     {
       "id": "patro-eisden",
@@ -116,7 +116,7 @@ window.SITE = {
           "x": "Websites en apps die helder werken: structuur, wireframes en een interface met karakter."
         },
         {
-          "n": "Sport & clubs",
+          "n": "Sport Design",
           "d": "Matchday, kits en campagnes voor clubs en atleten.",
           "x": "Kits, matchday-pakketten en campagnes voor clubs, bonden en atleten."
         },
@@ -134,7 +134,7 @@ window.SITE = {
     },
     "about": {
       "title": "About",
-      "sub": "Gebaseerd in Vlaanderen",
+      "sub": "Gebaseerd in Limburg",
       "image": "images/portret.jpg",
       "alt": "Portret van Rune Suys",
       "lead": "Ik ben Rune. Ik vertaal wie jij bent naar iets wat mensen kunnen zien en voelen.",
@@ -165,7 +165,7 @@ window.SITE = {
     },
     "cta": {
       "label": "Contact",
-      "title": "Laten we iets *maken*",
+      "title": "Laten we samen verhalen *schrijven*",
       "text": "Heb je een project, een idee of gewoon een vraag? Vertel me jouw verhaal, dan zoeken we samen de vorm.",
       "button": "Neem contact op →"
     },
