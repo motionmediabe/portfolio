@@ -12,12 +12,6 @@ window.SITE = {
       "r": "Social Media, Graphic Design, Motion Design, Photography, Video",
       "m": [
         {
-          "u": "images/uploads/mx82l5fl-behancepatro.png",
-          "v": false,
-          "w": 808,
-          "h": 632
-        },
-        {
           "u": "images/uploads/mx82n0ix-upcomingfixtures.png",
           "v": false,
           "w": 1080,
@@ -88,8 +82,20 @@ window.SITE = {
           "v": false,
           "w": 1333,
           "h": 2000
+        },
+        {
+          "u": "images/uploads/mx844tlo-1728x96px-links-klein-goal.mp4",
+          "v": true,
+          "w": 1728,
+          "h": 96
         }
-      ]
+      ],
+      "cv": {
+        "u": "images/uploads/mx846fwy-behancepatro.png",
+        "v": false,
+        "w": 808,
+        "h": 632
+      }
     },
     {
       "id": "be-a-legend",
