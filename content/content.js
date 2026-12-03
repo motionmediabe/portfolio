@@ -298,6 +298,24 @@ window.SITE = {
           "v": false,
           "w": 1080,
           "h": 1350
+        },
+        {
+          "u": "images/uploads/mx86b3j2-1-facts-v2.png",
+          "v": false,
+          "w": 1701,
+          "h": 1134
+        },
+        {
+          "u": "images/uploads/mx86b4t7-2-legendes-op-het-ijs-v2.png",
+          "v": false,
+          "w": 1701,
+          "h": 1134
+        },
+        {
+          "u": "images/uploads/mx86b5w6-3-opwarming-v2.png",
+          "v": false,
+          "w": 1701,
+          "h": 1134
         }
       ],
       "cv": {
