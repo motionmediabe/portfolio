@@ -10,7 +10,60 @@ window.SITE = {
       "k": "t1",
       "d": "Animatie voor vier LED-borden langs het veld. STARTING wordt van buiten beeld naar binnen getrokken, daarna zoomt XI in beeld.",
       "r": "Social Media, Graphic Design, Motion Design, Photography, Video",
-      "m": []
+      "m": [
+        {
+          "u": "images/uploads/mx82l5fl-behancepatro.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82n0ix-upcomingfixtures.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82o65n-startingxi.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82oux9-full-1.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82okcc-serpatmd.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82qhp7-patgentmd.png",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82r7bx-sys05062.jpg",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82r7kv-sys05067.jpg",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82r7qq-sys05075.jpg",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82r7wc-sys05116.jpg",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82r83p-sys05120.jpg",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82r89k-sys05129.jpg",
+          "v": false
+        },
+        {
+          "u": "images/uploads/mx82r8p1-sys05148.jpg",
+          "v": false
+        }
+      ]
     },
     {
       "id": "be-a-legend",
@@ -54,17 +107,6 @@ window.SITE = {
       "k": "t5",
       "d": "Campagnebeeld en uitwerking voor de lancering van een nieuw product.",
       "r": "Campagne, Photography",
-      "m": []
-    },
-    {
-      "id": "festival",
-      "t": "Festival",
-      "n": "Festival, visuele taal",
-      "c": "Cultuur",
-      "y": "2023",
-      "k": "t6",
-      "d": "De volledige beeldtaal voor een festival, online en op de site zelf.",
-      "r": "UX/UI, Identiteit",
       "m": []
     }
   ],
