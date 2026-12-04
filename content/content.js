@@ -88,18 +88,6 @@ window.SITE = {
           "v": true,
           "w": 1728,
           "h": 96
-        },
-        {
-          "u": "images/uploads/mx8827qf-1728x96px-social.mp4",
-          "v": true,
-          "w": 1728,
-          "h": 96
-        },
-        {
-          "u": "images/uploads/mx882dnj-1728x96px-tickets.mp4",
-          "v": true,
-          "w": 1728,
-          "h": 96
         }
       ],
       "cv": {
