@@ -8,7 +8,7 @@ window.SITE = {
       "c": "Content Creation",
       "y": "2026",
       "k": "t1",
-      "d": "Animatie voor vier LED-borden langs het veld. STARTING wordt van buiten beeld naar binnen getrokken, daarna zoomt XI in beeld.",
+      "d": "Social media templates, video, fotografie, motion design, ledboarding",
       "r": "Social Media, Graphic Design, Motion Design, Photography, Video",
       "m": [
         {
