@@ -781,7 +781,7 @@ window.SITE = {
       "links": [
         {
           "l": "BE",
-          "u": "https://www.behance.net/motionmedia.be"
+          "u": "https://www.behance.net/motionmediabe"
         },
         {
           "l": "IG",
