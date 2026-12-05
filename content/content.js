@@ -664,8 +664,8 @@ window.SITE = {
   ],
   "site": {
     "meta": {
-      "title": "Rune Suys | Ontwerper",
-      "description": "Rune Suys vertaalt het verhaal en de emotie van je merk naar graphics, branding en beweging."
+      "title": "Rune Suys | Grafisch Ontwerper",
+      "description": "Ik vertaalthet verhaal en de emotie van je merk naar graphics, branding en beweging."
     },
     "menu": {
       "werk": "Werk",
@@ -801,10 +801,10 @@ window.SITE = {
       "text": "## Wie ben ik\nDeze website is van Rune Suys, ontwerper. Ik ben verantwoordelijk voor de verwerking van je persoonsgegevens. Je bereikt me op {email}.\n\n## Welke gegevens ik verzamel\nEnkel wat je zelf doorgeeft via het contactformulier of per mail: je naam, je e-mailadres, het gekozen onderwerp en je bericht. Ik gebruik geen tracking, geen analysetools en geen advertentiecookies.\n\n## Waarom ik die gegevens gebruik\nOm je vraag te beantwoorden en, als we samenwerken, om offertes en afspraken op te volgen. Ik doe dat op basis van mijn gerechtvaardigd belang om op je vraag te antwoorden en, bij een opdracht, om de overeenkomst uit te voeren.\n\n## Hoelang ik ze bewaar\nBerichten bewaar ik niet langer dan nodig, in principe maximaal twee jaar na ons laatste contact. Gegevens die ik wettelijk moet bewaren, zoals facturen, bewaar ik zolang de wet dat vraagt.\n\n## Met wie ik ze deel\nIk verkoop je gegevens nooit. Om de site en het contact te laten werken, gebruik ik wel een paar diensten:\n- GitHub Pages zorgt voor de hosting van deze site. Bij elk bezoek kan GitHub technische gegevens zoals je IP-adres verwerken.\n- Het contactformulier opent je mailprogramma, of verstuurt je bericht via de formulierdienst Formspree. Welke van de twee gebruikt wordt, hangt af van hoe het formulier is ingesteld.\n- Mijn mailprovider ontvangt en bewaart de mails die je me stuurt.\nSommige van die diensten kunnen gegevens buiten de Europese Economische Ruimte verwerken, met de waarborgen die de AVG daarvoor voorziet.\n\n## Cookies en externe links\nDeze site plaatst geen cookies en laadt zijn lettertypes zelf in. Links naar Behance, Instagram en andere sites brengen je naar externe websites met een eigen privacybeleid.\n\n## Jouw rechten\nJe kan altijd vragen om je gegevens in te zien, te verbeteren, te laten verwijderen, de verwerking te beperken of er bezwaar tegen te maken. Mail me daarvoor op {email}. Ben je niet tevreden met mijn antwoord, dan kan je een klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).\n\n## Wijzigingen\nAls er iets verandert aan de manier waarop ik met gegevens omga, pas ik deze tekst aan. De datum bovenaan toont wanneer dat voor het laatst gebeurde."
     },
     "company": {
-      "name": "",
-      "address": "",
+      "name": "Motion Media",
+      "address": "Bastiaensstraat 48, 3700 Tongeren-Borgloon",
       "kbo": "",
-      "vat": "",
+      "vat": "BE 1036591686",
       "extra": ""
     }
   }
