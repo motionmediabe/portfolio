@@ -686,7 +686,7 @@ window.SITE = {
       "text": "Ik maak ontwerpen die mensen raken, verhalen vertellen en merken een eigen, herkenbare uitstraling geven."
     },
     "work": {
-      "title": "Werk",
+      "title": "Projecten",
       "linkText": "Alles op Behance ↗",
       "linkUrl": "https://www.behance.net/motionmedia.be"
     },
